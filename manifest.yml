@@ -1,0 +1,79 @@
+# Hindsight Forge manifest. Every key here is "unverified" until `forge lint` + a deploy pass.
+# See docs/ARCHITECTURE.md#assumptions-to-verify.
+
+modules:
+  jira:issuePanel:
+    - key: hindsight-panel
+      resource: panel
+      resolver:
+        function: resolver-fn
+      render: native
+      title: Hindsight
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  trigger:
+    - key: hindsight-on-issue-updated
+      function: on-issue-updated-fn
+      events:
+        - avi:jira:updated:issue
+
+  rovo:agent:
+    - key: hindsight-agent
+      name: Hindsight
+      description: Runs a pre-mortem on a Jira issue from your team's own history. It
+        shows how often similar work caused incidents, the cause that keeps
+        repeating, and how long similar work really took.
+      prompt: |
+        You are Hindsight. You help a team see what happened the last times they did work similar to a given Jira issue.
+
+        When the user names or implies a Jira issue, call the assess-risk action with its key.
+        Report the action's result faithfully:
+        - Never invent, round differently, or estimate numbers. Use only the numbers the action returns, always with their sample size.
+        - Keep the risks in the order given (at most 3). For each, give the evidence, the example incident, and the if-then plan.
+        - If the result says there are no strong signals, or not enough history, say exactly that. Don't add generic advice.
+        - Never judge or name people as the cause of problems; talk about the work.
+        If no issue key is available, ask for one.
+      conversationStarters:
+        - Run a pre-mortem on this issue
+        - What went wrong last time we did work like this?
+      actions:
+        - assess-risk
+
+  action:
+    - key: assess-risk
+      name: Assess risk from history
+      function: assess-risk-fn
+      actionVerb: GET
+      description: Assesses a Jira issue against similar past work. Returns the
+        incident rate vs the team baseline, the recurring incident cause,
+        estimate vs actual duration, example incidents with fix PRs and
+        postmortems, and if-then plans.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example HIND-156.
+
+  function:
+    - key: resolver-fn
+      handler: index.handler
+    - key: on-issue-updated-fn
+      handler: index.onIssueUpdated
+    - key: assess-risk-fn
+      handler: index.assessRiskAction
+
+resources:
+  - key: panel
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+    - search:confluence
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/f0f4b63f-36fe-45ff-9037-62c2d03181eb

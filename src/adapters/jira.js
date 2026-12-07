@@ -1,0 +1,74 @@
+// Jira and JSM access via @forge/api. Fetch only: mapping lives in mapping.js.
+// Endpoints and payload shapes: see docs/ARCHITECTURE.md "Assumptions to verify".
+
+import api, { route } from '@forge/api';
+import { ISSUE_FIELDS, INCIDENT_FIELDS, mapIncident, mapWorkItem, linkedIncidentKeys } from './mapping.js';
+import { findPostmortemUrl } from './confluence.js';
+
+export const settings = () => ({
+  incidentProject: process.env.HINDSIGHT_INCIDENT_PROJECT || 'INC',
+  historyMax: Number(process.env.HINDSIGHT_HISTORY_MAX || 500),
+  historyJql: (projectKey) =>
+    process.env.HINDSIGHT_HISTORY_JQL ||
+    `project = "${projectKey}" AND statusCategory = Done AND resolved >= -400d ORDER BY resolved DESC`,
+});
+
+async function jiraJson(res, what) {
+  if (!res.ok) throw new Error(`${what} failed: ${res.status} ${await res.text()}`);
+  return res.json();
+}
+
+/** POST /rest/api/3/search/jql with nextPageToken pagination. */
+export async function searchJql(jql, fields, max) {
+  const issues = [];
+  let nextPageToken;
+  do {
+    const res = await api.asApp().requestJira(route`/rest/api/3/search/jql`, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jql, fields, maxResults: Math.min(100, max - issues.length), nextPageToken }),
+    });
+    const page = await jiraJson(res, 'Jira search');
+    issues.push(...(page.issues ?? []));
+    nextPageToken = page.nextPageToken;
+  } while (nextPageToken && issues.length < max);
+  return issues;
+}
+
+async function remoteLinks(issueKey) {
+  const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}/remotelink`, {
+    headers: { Accept: 'application/json' },
+  });
+  return jiraJson(res, `Remote links for ${issueKey}`);
+}
+
+async function loadIncidents(keys) {
+  if (keys.length === 0) return new Map();
+  const jql = `key in (${keys.map((k) => `"${k}"`).join(',')})`;
+  const issues = await searchJql(jql, INCIDENT_FIELDS, keys.length);
+  const incidents = await Promise.all(
+    issues.map(async (issue) => {
+      const incident = mapIncident(issue, await remoteLinks(issue.key));
+      if (!incident.postmortemUrl) incident.postmortemUrl = await findPostmortemUrl(issue.key);
+      return incident;
+    }),
+  );
+  return new Map(incidents.map((i) => [i.key, i]));
+}
+
+export async function loadIssue(issueKey) {
+  const { incidentProject } = settings();
+  const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}?fields=${ISSUE_FIELDS.join(',')}`, {
+    headers: { Accept: 'application/json' },
+  });
+  const issue = await jiraJson(res, `Issue ${issueKey}`);
+  return mapWorkItem(issue, new Map(), incidentProject);
+}
+
+export async function loadHistory(projectKey) {
+  const { incidentProject, historyMax, historyJql } = settings();
+  const raw = await searchJql(historyJql(projectKey), ISSUE_FIELDS, historyMax);
+  const incidentKeys = [...new Set(raw.flatMap((i) => linkedIncidentKeys(i, incidentProject)))];
+  const incidents = await loadIncidents(incidentKeys);
+  return raw.map((i) => mapWorkItem(i, incidents, incidentProject));
+}
