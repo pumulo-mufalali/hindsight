@@ -1,0 +1,43 @@
+# Decisions (ADRs)
+
+Settled choices. Do not reopen one without the user's say-so. To change a decision, add a new ADR that supersedes it.
+
+---
+
+## ADR-001: Reframe Déjà Vu as a pre-mortem at work start (2026-12-06)
+**Context.** The original idea, "find similar past incidents when a new incident arrives", overlaps with Rovo search and JSM similar requests, and acts after the damage is done.
+**Decision.** Run at the transition into *In Progress* and present a risk assessment (base rate, recurring cause, duration) with stories and if-then plans. Finding precedents on incident creation survives only as the scorecard learning loop.
+**Consequence.** The originality and "Ship with Confidence" fit are stronger. The core is statistics over history, not search.
+
+## ADR-002: Pure core, thin Forge shell (2026-12-06)
+**Context.** We have 16 days, Forge deploys are slow to iterate on, and judges value correctness.
+**Decision.** All logic lives in `src/core/` as pure functions tested with `node --test`. The Forge code (`src/index.js`, adapters, service, frontend) only fetches, maps, caches and renders.
+**Consequence.** Most of the work is testable offline with no Atlassian site. A purity test blocks `@forge/*` imports in the core.
+
+## ADR-003: Counts, not models (2026-12-06)
+**Context.** The product's persuasive power depends on trust. LLM-generated numbers can't be audited.
+**Decision.** Every number is a count or percentile from the team's history, shown with n. An LLM (via Rovo) may phrase or explain, never compute.
+**Consequence.** Thresholds (§6 of SPEC) do the filtering. "Why these 23?" makes the reference class inspectable.
+
+## ADR-004: Cycle time = resolved − created (2026-12-06)
+**Context.** True cycle time needs status changelogs (an extra API call per issue). Also, issues created through the REST API can't have back-dated timestamps.
+**Decision.** v1 uses `resolutiondate − created`. Demo history is loaded with the Jira **CSV importer**, which can set Created and Resolved dates (verified 2026-12-06, A9).
+**Consequence.** It overstates cycle time when issues wait in the backlog. That's acceptable for the demo; a changelog-based start date is in the parking lot.
+
+## ADR-005: Incident links and causes via plain Jira features (2026-12-06)
+**Context.** We need "work item → incident it caused", "incident → cause theme", "incident → fix PR", and "incident → postmortem", without depending on a specific JSM configuration.
+**Decision.**
+- Work item ↔ incident: any issue link to an issue in the incident project (`INCIDENT_PROJECT`, default `INC`).
+- Causes: incident labels `cause:<theme>`.
+- Fix PR: a remote link on the incident whose URL contains `/pull-requests/`.
+- Postmortem: a remote link whose URL contains `/wiki/`, otherwise a Confluence CQL search for the incident key in the title.
+**Consequence.** It works on any site. Bitbucket file-level similarity (`files`) is optional (parking lot), so the `files` feature is usually unavailable and its weight is renormalised away.
+
+## ADR-006: Target the Rovo agent bonus; build the MCP tool only if it's cheap (2026-12-06)
+**Context.** Third-party summaries say a submission can win only one bonus. A Rovo agent is the most demoable.
+**Decision.** Ship the `rovo:agent` with the `assess-risk` action as the bonus entry. Add an MCP tool only after its module syntax is verified against the docs and M4 is done.
+
+## ADR-007: A real public Bitbucket demo repo for fix PRs (2026-12-07)
+**Context.** The demo's "Fix PR" links pointed at a made-up Bitbucket URL, so a judge who clicked got a 404. The user chose a real repo over placeholder or no links.
+**Decision.** `scripts/seed/load.js` creates a **public** repo (`<workspace>/acme-pay`), labelled DEMO DATA, with one merged pull request per incident. It also creates a Confluence postmortem page per incident in `PM`, titled with the real incident key, and adds remote links incident → PR and → postmortem. The user runs it with their own tokens in environment variables. Re-running is safe; progress is kept in `seed/load-state.json`.
+**Consequence.** Every link in the panel works without a login. PR numbers are Bitbucket's own (1–10), not the generator's cosmetic numbers. The app doesn't call Bitbucket's API, so Bitbucket appears through links, and that's how the submission should describe it.
