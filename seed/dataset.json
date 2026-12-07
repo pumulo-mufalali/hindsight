@@ -1,0 +1,2963 @@
+{
+  "seed": 42,
+  "now": "2026-11-12T09:00:00.000Z",
+  "history": [
+    {
+      "key": "HIND-1",
+      "summary": "Add TTL to payment session cache",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-01T17:04:00.837Z",
+      "resolvedAt": "2025-12-16T13:30:58.423Z",
+      "estimateDays": 6,
+      "incidents": []
+    },
+    {
+      "key": "HIND-2",
+      "summary": "Save cart for logged-in users",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-04T06:03:39.153Z",
+      "resolvedAt": "2025-12-07T10:30:41.886Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-3",
+      "summary": "Reindex catalog nightly",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-06T05:36:31.588Z",
+      "resolvedAt": "2025-12-09T17:27:44.648Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-4",
+      "summary": "Show delivery estimate at checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-08T09:30:05.006Z",
+      "resolvedAt": "2025-12-11T01:45:16.674Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-5",
+      "summary": "Upgrade Redis client for payment cache",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-10T13:35:52.411Z",
+      "resolvedAt": "2025-12-19T00:26:22.997Z",
+      "estimateDays": 7,
+      "incidents": []
+    },
+    {
+      "key": "HIND-6",
+      "summary": "Add typo tolerance to product search",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-12T21:59:04.220Z",
+      "resolvedAt": "2025-12-17T07:46:06.950Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-7",
+      "summary": "Cache payment provider responses in Redis",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-15T21:18:11.054Z",
+      "resolvedAt": "2025-12-29T19:35:30.295Z",
+      "estimateDays": 4,
+      "incidents": [
+        {
+          "key": "INC-1",
+          "summary": "Stale card tokens served after Redis migration",
+          "severity": 2,
+          "startedAt": "2026-01-07T14:59:59.657Z",
+          "durationMinutes": 95,
+          "causes": [
+            "cache-migration"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/214"
+        }
+      ]
+    },
+    {
+      "key": "HIND-8",
+      "summary": "Warm payment cache after deploy",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-17T18:24:58.339Z",
+      "resolvedAt": "2026-01-01T00:16:31.087Z",
+      "estimateDays": 6,
+      "incidents": []
+    },
+    {
+      "key": "HIND-9",
+      "summary": "Add order number to SMS",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-19T15:43:05.889Z",
+      "resolvedAt": "2025-12-22T00:16:04.379Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-10",
+      "summary": "Add search filters for brand",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-22T03:57:05.208Z",
+      "resolvedAt": "2025-12-26T21:25:51.246Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-11",
+      "summary": "Migrate payment token cache to Redis",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-24T21:37:39.260Z",
+      "resolvedAt": "2026-01-08T04:13:49.713Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-12",
+      "summary": "Persist checkout step on reload",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2025-12-26T09:03:51.002Z",
+      "resolvedAt": "2025-12-29T01:19:01.549Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-13",
+      "summary": "Change sender name on receipts",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2025-12-29T08:03:33.063Z",
+      "resolvedAt": "2026-01-01T19:26:38.617Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-14",
+      "summary": "Fix typo in password reset email",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2025-12-31T16:17:14.731Z",
+      "resolvedAt": "2026-01-03T17:42:02.930Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-15",
+      "summary": "Add unsubscribe link to promo emails",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-02T13:19:32.740Z",
+      "resolvedAt": "2026-01-05T16:34:08.880Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-16",
+      "summary": "Show delivery estimate at checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-05T07:30:02.743Z",
+      "resolvedAt": "2026-01-09T19:35:27.930Z",
+      "estimateDays": 3,
+      "incidents": [
+        {
+          "key": "INC-2",
+          "summary": "Guest checkout shown to all users before launch",
+          "severity": 3,
+          "startedAt": "2026-01-12T04:20:07.904Z",
+          "durationMinutes": 30,
+          "causes": [
+            "missing-feature-flag"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/245"
+        }
+      ]
+    },
+    {
+      "key": "HIND-17",
+      "summary": "Add unsubscribe link to promo emails",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-07T00:10:40.801Z",
+      "resolvedAt": "2026-01-07T13:36:57.049Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-18",
+      "summary": "Show delivery estimate at checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-09T15:13:57.887Z",
+      "resolvedAt": "2026-01-15T11:00:11.403Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-19",
+      "summary": "Show item count badge on cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-11T21:10:46.062Z",
+      "resolvedAt": "2026-01-13T11:06:50.767Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-20",
+      "summary": "Boost in-stock items in results",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-13T11:44:39.187Z",
+      "resolvedAt": "2026-01-16T22:39:44.531Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-21",
+      "summary": "Localise order emails to German",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-16T10:11:34.458Z",
+      "resolvedAt": "2026-01-19T07:19:48.176Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-22",
+      "summary": "Add promo code field to checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-18T15:23:33.235Z",
+      "resolvedAt": "2026-01-22T17:06:06.566Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-23",
+      "summary": "Retry failed payouts nightly",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-20T16:49:02.792Z",
+      "resolvedAt": "2026-01-26T02:43:23.617Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-24",
+      "summary": "Add order number to SMS",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-22T15:44:36.568Z",
+      "resolvedAt": "2026-01-24T16:04:28.169Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-25",
+      "summary": "Expire idle sessions after 30 minutes",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-25T07:45:03.501Z",
+      "resolvedAt": "2026-01-30T13:26:09.276Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-26",
+      "summary": "Rate-limit password reset",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-27T01:05:25.259Z",
+      "resolvedAt": "2026-01-29T18:52:17.867Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-27",
+      "summary": "Localise order emails to German",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-01-30T04:17:44.618Z",
+      "resolvedAt": "2026-01-31T23:17:03.976Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-28",
+      "summary": "Add remove-all button to cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-01T09:31:12.362Z",
+      "resolvedAt": "2026-02-02T14:57:59.954Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-29",
+      "summary": "Show low-stock warning in cart",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-03T13:03:58.864Z",
+      "resolvedAt": "2026-02-06T19:12:54.629Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-30",
+      "summary": "Save cart for logged-in users",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-05T20:36:09.390Z",
+      "resolvedAt": "2026-02-09T12:04:40.292Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-31",
+      "summary": "Redesign checkout address form",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-08T04:18:58.605Z",
+      "resolvedAt": "2026-02-12T06:54:48.558Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-32",
+      "summary": "Animate add-to-cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-09T17:42:03.694Z",
+      "resolvedAt": "2026-02-10T23:25:12.533Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-33",
+      "summary": "Fix typo in password reset email",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-02-12T13:50:26.728Z",
+      "resolvedAt": "2026-02-14T18:13:58.286Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-34",
+      "summary": "Persist checkout step on reload",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-14T13:43:20.391Z",
+      "resolvedAt": "2026-02-17T22:09:16.921Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-35",
+      "summary": "Add currency rounding rules for JPY",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "refunds"
+      ],
+      "files": [],
+      "createdAt": "2026-02-16T23:28:48.574Z",
+      "resolvedAt": "2026-02-21T09:36:59.367Z",
+      "estimateDays": 5,
+      "incidents": []
+    },
+    {
+      "key": "HIND-36",
+      "summary": "Move payment session cache to new Redis cluster",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-18T23:23:24.296Z",
+      "resolvedAt": "2026-03-01T16:14:13.915Z",
+      "estimateDays": 9,
+      "incidents": [
+        {
+          "key": "INC-3",
+          "summary": "Payment latency spike after Friday release",
+          "severity": 3,
+          "startedAt": "2026-03-08T20:11:34.833Z",
+          "durationMinutes": 25,
+          "causes": [
+            "friday-deploy"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/280"
+        }
+      ]
+    },
+    {
+      "key": "HIND-37",
+      "summary": "Improve checkout error messages",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-21T13:02:41.519Z",
+      "resolvedAt": "2026-02-26T18:47:49.002Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-38",
+      "summary": "Expire idle sessions after 30 minutes",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-23T23:48:21.649Z",
+      "resolvedAt": "2026-02-28T17:46:24.267Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-39",
+      "summary": "Add typo tolerance to product search",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-26T01:18:15.626Z",
+      "resolvedAt": "2026-03-04T21:20:27.369Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-40",
+      "summary": "Invalidate payment session cache on refund",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-02-28T02:00:33.298Z",
+      "resolvedAt": "2026-03-12T00:44:22.175Z",
+      "estimateDays": 9,
+      "incidents": []
+    },
+    {
+      "key": "HIND-41",
+      "summary": "Localise order emails to German",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-02T10:17:03.695Z",
+      "resolvedAt": "2026-03-05T13:29:43.070Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-42",
+      "summary": "Rate-limit password reset",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-04T17:19:04.374Z",
+      "resolvedAt": "2026-03-08T10:04:31.953Z",
+      "estimateDays": 4,
+      "incidents": [
+        {
+          "key": "INC-4",
+          "summary": "Logins failing after manual config change",
+          "severity": 2,
+          "startedAt": "2026-03-14T23:32:01.551Z",
+          "durationMinutes": 52,
+          "causes": [
+            "config-drift"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/298"
+        }
+      ]
+    },
+    {
+      "key": "HIND-43",
+      "summary": "Rotate JWT signing keys",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-07T10:37:32.306Z",
+      "resolvedAt": "2026-03-12T21:36:28.644Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-44",
+      "summary": "Add remove-all button to cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-09T19:16:28.723Z",
+      "resolvedAt": "2026-03-12T17:59:33.197Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-45",
+      "summary": "Add SSO login for enterprise",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-11T21:06:32.551Z",
+      "resolvedAt": "2026-03-17T13:42:17.973Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-46",
+      "summary": "Add guest checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-14T05:19:17.618Z",
+      "resolvedAt": "2026-03-19T19:58:01.917Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-47",
+      "summary": "Change sender name on receipts",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-03-15T17:08:24.956Z",
+      "resolvedAt": "2026-03-17T17:08:00.766Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-48",
+      "summary": "Add guest checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-18T07:54:25.123Z",
+      "resolvedAt": "2026-03-22T02:24:50.809Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-49",
+      "summary": "Add search filters for brand",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-20T16:37:43.615Z",
+      "resolvedAt": "2026-03-22T21:49:36.981Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-50",
+      "summary": "Enforce MFA for admins",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-22T13:30:27.519Z",
+      "resolvedAt": "2026-03-26T10:33:01.333Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-51",
+      "summary": "Validate IBAN format on payouts",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-25T09:24:01.431Z",
+      "resolvedAt": "2026-03-29T06:33:12.044Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-52",
+      "summary": "Add unsubscribe link to promo emails",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-27T16:12:02.015Z",
+      "resolvedAt": "2026-03-28T23:37:01.132Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-53",
+      "summary": "Redesign checkout address form",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-03-30T03:36:52.973Z",
+      "resolvedAt": "2026-04-04T16:52:34.413Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-54",
+      "summary": "Save cart for logged-in users",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-01T03:15:11.678Z",
+      "resolvedAt": "2026-04-03T02:16:27.025Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-55",
+      "summary": "Add order number to SMS",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-03T00:50:35.232Z",
+      "resolvedAt": "2026-04-05T16:42:56.963Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-56",
+      "summary": "Show low-stock warning in cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-05T15:12:22.366Z",
+      "resolvedAt": "2026-04-07T01:40:39.856Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-57",
+      "summary": "Update shipping email template",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-04-08T05:26:48.323Z",
+      "resolvedAt": "2026-04-09T01:50:28.570Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-58",
+      "summary": "Migrate fraud score cache to Redis cluster",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-09T21:58:20.882Z",
+      "resolvedAt": "2026-04-17T13:22:23.040Z",
+      "estimateDays": 10,
+      "incidents": [
+        {
+          "key": "INC-5",
+          "summary": "Merchant sessions lost during cache resharding",
+          "severity": 2,
+          "startedAt": "2026-04-23T18:54:43.647Z",
+          "durationMinutes": 64,
+          "causes": [
+            "cache-migration"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/337"
+        }
+      ]
+    },
+    {
+      "key": "HIND-59",
+      "summary": "Update shipping email template",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-04-12T16:21:36.405Z",
+      "resolvedAt": "2026-04-14T04:57:23.264Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-60",
+      "summary": "Show item count badge on cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-14T20:13:58.982Z",
+      "resolvedAt": "2026-04-19T00:54:00.849Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-61",
+      "summary": "Add promo code field to checkout",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-17T03:51:05.846Z",
+      "resolvedAt": "2026-04-21T04:20:19.839Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-62",
+      "summary": "Show item count badge on cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-19T09:56:28.697Z",
+      "resolvedAt": "2026-04-22T03:22:39.111Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-63",
+      "summary": "Persist checkout step on reload",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-21T09:38:40.944Z",
+      "resolvedAt": "2026-04-27T04:59:48.251Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-64",
+      "summary": "Redesign checkout address form",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-23T17:27:03.041Z",
+      "resolvedAt": "2026-04-28T10:12:51.273Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-65",
+      "summary": "Update shipping email template",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-04-25T16:23:28.116Z",
+      "resolvedAt": "2026-04-26T14:06:39.907Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-66",
+      "summary": "Replace in-memory payment cache with Redis",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-28T06:19:49.196Z",
+      "resolvedAt": "2026-05-05T12:32:16.162Z",
+      "estimateDays": 6,
+      "incidents": []
+    },
+    {
+      "key": "HIND-67",
+      "summary": "Add promo code field to checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-04-30T17:16:57.907Z",
+      "resolvedAt": "2026-05-02T22:04:05.760Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-68",
+      "summary": "Add remove-all button to cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-02T12:36:52.875Z",
+      "resolvedAt": "2026-05-03T17:07:58.970Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-69",
+      "summary": "Animate add-to-cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-05T06:27:50.532Z",
+      "resolvedAt": "2026-05-07T06:33:48.413Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-70",
+      "summary": "Add order number to SMS",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-06T22:59:00.712Z",
+      "resolvedAt": "2026-05-09T09:15:17.505Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-71",
+      "summary": "Enforce MFA for admins",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-09T21:27:35.936Z",
+      "resolvedAt": "2026-05-12T07:57:18.697Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-72",
+      "summary": "Boost in-stock items in results",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-11T12:28:47.596Z",
+      "resolvedAt": "2026-05-15T21:04:12.858Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-73",
+      "summary": "Boost in-stock items in results",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-14T01:25:43.803Z",
+      "resolvedAt": "2026-05-19T10:20:26.909Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-74",
+      "summary": "Index product reviews",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-16T16:06:05.880Z",
+      "resolvedAt": "2026-05-20T09:39:28.130Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-75",
+      "summary": "Expire idle sessions after 30 minutes",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-18T20:53:34.709Z",
+      "resolvedAt": "2026-05-23T02:24:31.483Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-76",
+      "summary": "Add typo tolerance to product search",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-20T20:59:02.986Z",
+      "resolvedAt": "2026-05-23T01:09:44.164Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-77",
+      "summary": "Enforce MFA for admins",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-23T01:37:29.162Z",
+      "resolvedAt": "2026-05-26T07:48:35.024Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-78",
+      "summary": "Show low-stock warning in cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-25T13:46:49.694Z",
+      "resolvedAt": "2026-05-26T19:59:52.132Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-79",
+      "summary": "Shard payment session cache by merchant",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-27T19:59:24.249Z",
+      "resolvedAt": "2026-06-10T17:51:00.142Z",
+      "estimateDays": 7,
+      "incidents": [
+        {
+          "key": "INC-6",
+          "summary": "Payment sessions dropped after cache cutover",
+          "severity": 1,
+          "startedAt": "2026-06-16T16:25:07.092Z",
+          "durationMinutes": 47,
+          "causes": [
+            "cache-migration"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/311"
+        }
+      ]
+    },
+    {
+      "key": "HIND-80",
+      "summary": "Show delivery estimate at checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-05-29T22:09:34.351Z",
+      "resolvedAt": "2026-06-02T23:21:16.213Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-81",
+      "summary": "Add unsubscribe link to promo emails",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-01T06:51:08.952Z",
+      "resolvedAt": "2026-06-01T20:01:33.698Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-82",
+      "summary": "Reindex catalog nightly",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-03T15:59:11.092Z",
+      "resolvedAt": "2026-06-06T13:58:27.412Z",
+      "estimateDays": 3,
+      "incidents": [
+        {
+          "key": "INC-7",
+          "summary": "Search down during products table migration",
+          "severity": 2,
+          "startedAt": "2026-06-15T23:05:47.552Z",
+          "durationMinutes": 75,
+          "causes": [
+            "schema-migration-lock"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/228"
+        }
+      ]
+    },
+    {
+      "key": "HIND-83",
+      "summary": "Redesign checkout address form",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-05T12:29:46.917Z",
+      "resolvedAt": "2026-06-09T23:50:03.643Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-84",
+      "summary": "Show low-stock warning in cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-07T13:17:39.702Z",
+      "resolvedAt": "2026-06-10T19:46:06.565Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-85",
+      "summary": "Animate add-to-cart",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-10T05:50:24.978Z",
+      "resolvedAt": "2026-06-14T06:12:20.690Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-86",
+      "summary": "Localise order emails to German",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-12T15:16:54.161Z",
+      "resolvedAt": "2026-06-15T23:21:48.837Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-87",
+      "summary": "Redesign checkout address form",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-14T07:35:53.496Z",
+      "resolvedAt": "2026-06-19T23:00:20.958Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-88",
+      "summary": "Show payment method on receipts",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "refunds"
+      ],
+      "files": [],
+      "createdAt": "2026-06-17T01:28:59.380Z",
+      "resolvedAt": "2026-06-23T15:07:38.683Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-89",
+      "summary": "Move payment session cache to new Redis cluster",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-19T16:38:46.597Z",
+      "resolvedAt": "2026-07-02T00:01:07.715Z",
+      "estimateDays": 9,
+      "incidents": []
+    },
+    {
+      "key": "HIND-90",
+      "summary": "Replace in-memory payment cache with Redis",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-22T01:48:39.477Z",
+      "resolvedAt": "2026-07-06T00:05:15.602Z",
+      "estimateDays": 8,
+      "incidents": []
+    },
+    {
+      "key": "HIND-91",
+      "summary": "Cache payment provider responses in Redis",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-23T12:49:24.587Z",
+      "resolvedAt": "2026-06-29T12:23:05.419Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-92",
+      "summary": "Index product reviews",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-26T03:11:15.774Z",
+      "resolvedAt": "2026-07-02T12:06:08.056Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-93",
+      "summary": "Add guest checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-28T05:39:47.185Z",
+      "resolvedAt": "2026-07-03T14:21:34.764Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-94",
+      "summary": "Add search filters for brand",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-06-30T19:56:14.746Z",
+      "resolvedAt": "2026-07-04T02:00:05.761Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-95",
+      "summary": "Add TTL to payment session cache",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-07-03T03:59:26.862Z",
+      "resolvedAt": "2026-07-08T17:17:38.777Z",
+      "estimateDays": 5,
+      "incidents": [
+        {
+          "key": "INC-8",
+          "summary": "Refunds double-processed after cache key change",
+          "severity": 2,
+          "startedAt": "2026-07-15T07:24:18.388Z",
+          "durationMinutes": 120,
+          "causes": [
+            "cache-migration"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/262"
+        }
+      ]
+    },
+    {
+      "key": "HIND-96",
+      "summary": "Add remove-all button to cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-07-05T01:58:57.262Z",
+      "resolvedAt": "2026-07-08T14:59:00.772Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-97",
+      "summary": "Animate add-to-cart",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-07-07T18:25:16.520Z",
+      "resolvedAt": "2026-07-11T17:24:40.164Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-98",
+      "summary": "Change sender name on receipts",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-07-10T02:48:24.340Z",
+      "resolvedAt": "2026-07-11T09:07:18.817Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-99",
+      "summary": "Rotate JWT signing keys",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-07-11T23:24:20.901Z",
+      "resolvedAt": "2026-07-15T21:09:58.013Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-100",
+      "summary": "Update shipping email template",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-07-14T02:09:45.346Z",
+      "resolvedAt": "2026-07-15T23:36:52.367Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-101",
+      "summary": "Support Apple Pay for EU merchants",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "refunds"
+      ],
+      "files": [],
+      "createdAt": "2026-07-16T05:08:39.563Z",
+      "resolvedAt": "2026-07-22T09:21:21.386Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-102",
+      "summary": "Add partial refund support",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-07-19T02:29:27.994Z",
+      "resolvedAt": "2026-07-24T13:20:19.541Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-103",
+      "summary": "Support Apple Pay for EU merchants",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "refunds"
+      ],
+      "files": [],
+      "createdAt": "2026-07-20T23:12:21.212Z",
+      "resolvedAt": "2026-07-27T02:48:02.390Z",
+      "estimateDays": 5,
+      "incidents": []
+    },
+    {
+      "key": "HIND-104",
+      "summary": "Add guest checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-07-23T00:33:01.668Z",
+      "resolvedAt": "2026-07-27T17:46:26.741Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-105",
+      "summary": "Animate add-to-cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-07-25T15:43:05.526Z",
+      "resolvedAt": "2026-07-29T04:13:15.949Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-106",
+      "summary": "Enforce MFA for admins",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-07-27T09:00:12.500Z",
+      "resolvedAt": "2026-07-29T16:15:05.547Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-107",
+      "summary": "Validate IBAN format on payouts",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-07-29T15:24:05.687Z",
+      "resolvedAt": "2026-08-02T07:08:44.047Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-108",
+      "summary": "Retry failed payouts nightly",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-01T15:40:56.707Z",
+      "resolvedAt": "2026-08-08T00:09:28.539Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-109",
+      "summary": "Rotate JWT signing keys",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-04T00:01:26.115Z",
+      "resolvedAt": "2026-08-07T17:30:25.616Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-110",
+      "summary": "Show item count badge on cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-06T02:15:49.927Z",
+      "resolvedAt": "2026-08-07T07:03:20.424Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-111",
+      "summary": "Show item count badge on cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-08T13:25:28.856Z",
+      "resolvedAt": "2026-08-11T21:06:29.999Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-112",
+      "summary": "Rate-limit password reset",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-10T09:16:09.198Z",
+      "resolvedAt": "2026-08-15T08:06:57.581Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-113",
+      "summary": "Upgrade Redis client for payment cache",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-12T22:46:30.785Z",
+      "resolvedAt": "2026-08-26T00:11:14.217Z",
+      "estimateDays": 9,
+      "incidents": [
+        {
+          "key": "INC-9",
+          "summary": "Checkout 500s after Friday cache deploy",
+          "severity": 2,
+          "startedAt": "2026-09-04T11:56:34.534Z",
+          "durationMinutes": 38,
+          "causes": [
+            "friday-deploy"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/239"
+        }
+      ]
+    },
+    {
+      "key": "HIND-114",
+      "summary": "Add remove-all button to cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-14T22:32:40.449Z",
+      "resolvedAt": "2026-08-18T07:47:34.175Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-115",
+      "summary": "Improve checkout error messages",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-17T18:05:31.952Z",
+      "resolvedAt": "2026-08-23T07:38:48.506Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-116",
+      "summary": "Persist checkout step on reload",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-19T22:49:16.232Z",
+      "resolvedAt": "2026-08-23T23:38:06.620Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-117",
+      "summary": "Reindex catalog nightly",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-21T11:01:04.899Z",
+      "resolvedAt": "2026-08-25T01:24:10.818Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-118",
+      "summary": "Improve checkout error messages",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-24T13:13:22.482Z",
+      "resolvedAt": "2026-08-26T15:15:46.013Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-119",
+      "summary": "Update shipping email template",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-08-26T19:55:45.833Z",
+      "resolvedAt": "2026-08-28T01:58:22.884Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-120",
+      "summary": "Add partial refund support",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-29T01:17:50.494Z",
+      "resolvedAt": "2026-09-02T22:22:26.858Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-121",
+      "summary": "Invalidate payment session cache on refund",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-08-30T14:12:19.273Z",
+      "resolvedAt": "2026-09-07T18:10:19.445Z",
+      "estimateDays": 7,
+      "incidents": []
+    },
+    {
+      "key": "HIND-122",
+      "summary": "Expire idle sessions after 30 minutes",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-01T22:58:53.028Z",
+      "resolvedAt": "2026-09-06T12:14:49.613Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-123",
+      "summary": "Index product reviews",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-04T02:01:47.084Z",
+      "resolvedAt": "2026-09-08T22:28:04.370Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-124",
+      "summary": "Show payment method on receipts",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "refunds"
+      ],
+      "files": [],
+      "createdAt": "2026-09-06T17:10:22.048Z",
+      "resolvedAt": "2026-09-14T05:08:09.642Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-125",
+      "summary": "Migrate fraud score cache to Redis cluster",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-08T21:15:00.018Z",
+      "resolvedAt": "2026-09-20T19:48:30.941Z",
+      "estimateDays": 7,
+      "incidents": []
+    },
+    {
+      "key": "HIND-126",
+      "summary": "Upgrade Stripe SDK",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "refunds"
+      ],
+      "files": [],
+      "createdAt": "2026-09-11T08:50:49.627Z",
+      "resolvedAt": "2026-09-17T16:25:04.542Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-127",
+      "summary": "Shard payment session cache by merchant",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-12T23:31:47.677Z",
+      "resolvedAt": "2026-09-25T18:59:17.089Z",
+      "estimateDays": 5,
+      "incidents": []
+    },
+    {
+      "key": "HIND-128",
+      "summary": "Rotate JWT signing keys",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-15T06:15:17.588Z",
+      "resolvedAt": "2026-09-17T21:16:05.288Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-129",
+      "summary": "Warm payment cache after deploy",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-17T13:13:55.297Z",
+      "resolvedAt": "2026-09-27T14:32:30.050Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-130",
+      "summary": "Fix typo in password reset email",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-09-20T11:36:03.825Z",
+      "resolvedAt": "2026-09-21T15:05:40.942Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-131",
+      "summary": "Add SSO login for enterprise",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-22T09:09:53.630Z",
+      "resolvedAt": "2026-09-26T03:09:43.091Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-132",
+      "summary": "Migrate payment token cache to Redis",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-25T02:58:55.505Z",
+      "resolvedAt": "2026-10-01T01:14:16.773Z",
+      "estimateDays": 5,
+      "incidents": []
+    },
+    {
+      "key": "HIND-133",
+      "summary": "Index product reviews",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-27T11:01:56.648Z",
+      "resolvedAt": "2026-10-03T18:03:06.266Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-134",
+      "summary": "Boost in-stock items in results",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-09-29T00:22:53.373Z",
+      "resolvedAt": "2026-10-04T07:44:36.554Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-135",
+      "summary": "Rate-limit password reset",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-02T01:10:04.357Z",
+      "resolvedAt": "2026-10-06T01:47:58.598Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-136",
+      "summary": "Log provider decline codes",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-04T06:38:33.711Z",
+      "resolvedAt": "2026-10-10T08:33:40.981Z",
+      "estimateDays": 2,
+      "incidents": [
+        {
+          "key": "INC-10",
+          "summary": "Payouts stalled on provider timeout",
+          "severity": 3,
+          "startedAt": "2026-10-19T01:46:13.257Z",
+          "durationMinutes": 140,
+          "causes": [
+            "third-party-timeout"
+          ],
+          "postmortemUrl": null,
+          "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/251"
+        }
+      ]
+    },
+    {
+      "key": "HIND-137",
+      "summary": "Add promo code field to checkout",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-05T17:40:47.764Z",
+      "resolvedAt": "2026-10-09T20:59:33.280Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-138",
+      "summary": "Fix typo in password reset email",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-10-08T21:13:36.973Z",
+      "resolvedAt": "2026-10-10T23:05:21.573Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-139",
+      "summary": "Save cart for logged-in users",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-11T01:49:08.464Z",
+      "resolvedAt": "2026-10-15T14:42:36.492Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-140",
+      "summary": "Log provider decline codes",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-13T08:40:58.371Z",
+      "resolvedAt": "2026-10-18T14:35:09.782Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-141",
+      "summary": "Show low-stock warning in cart",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-15T03:34:32.251Z",
+      "resolvedAt": "2026-10-17T10:43:34.264Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-142",
+      "summary": "Change sender name on receipts",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "files": [],
+      "createdAt": "2026-10-17T14:52:42.049Z",
+      "resolvedAt": "2026-10-20T17:37:56.645Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-143",
+      "summary": "Reindex catalog nightly",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-19T19:57:14.436Z",
+      "resolvedAt": "2026-10-24T07:03:10.661Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-144",
+      "summary": "Improve checkout error messages",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "checkout"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-22T01:55:11.891Z",
+      "resolvedAt": "2026-10-25T17:09:07.240Z",
+      "estimateDays": 2,
+      "incidents": []
+    },
+    {
+      "key": "HIND-145",
+      "summary": "Add SSO login for enterprise",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-24T04:53:46.456Z",
+      "resolvedAt": "2026-10-26T09:58:26.847Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-146",
+      "summary": "Upgrade Stripe SDK",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "refunds"
+      ],
+      "files": [],
+      "createdAt": "2026-10-26T03:54:32.435Z",
+      "resolvedAt": "2026-10-31T04:31:02.455Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-147",
+      "summary": "Add search filters for brand",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-28T18:14:02.428Z",
+      "resolvedAt": "2026-11-01T15:43:21.717Z",
+      "estimateDays": 3,
+      "incidents": []
+    },
+    {
+      "key": "HIND-148",
+      "summary": "Save cart for logged-in users",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "cart"
+      ],
+      "labels": [
+        "frontend"
+      ],
+      "files": [],
+      "createdAt": "2026-10-31T00:19:35.540Z",
+      "resolvedAt": "2026-11-02T09:47:07.824Z",
+      "estimateDays": 1,
+      "incidents": []
+    },
+    {
+      "key": "HIND-149",
+      "summary": "Add SSO login for enterprise",
+      "description": "",
+      "type": "Bug",
+      "components": [
+        "auth"
+      ],
+      "labels": [
+        "security",
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-11-02T10:13:19.132Z",
+      "resolvedAt": "2026-11-05T17:53:48.352Z",
+      "estimateDays": 4,
+      "incidents": []
+    },
+    {
+      "key": "HIND-150",
+      "summary": "Add typo tolerance to product search",
+      "description": "",
+      "type": "Story",
+      "components": [
+        "search"
+      ],
+      "labels": [
+        "backend"
+      ],
+      "files": [],
+      "createdAt": "2026-11-04T11:40:06.400Z",
+      "resolvedAt": "2026-11-07T01:49:21.669Z",
+      "estimateDays": 1,
+      "incidents": []
+    }
+  ],
+  "incidents": [
+    {
+      "key": "INC-1",
+      "summary": "Stale card tokens served after Redis migration",
+      "severity": 2,
+      "startedAt": "2026-01-07T14:59:59.657Z",
+      "durationMinutes": 95,
+      "causes": [
+        "cache-migration"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/214",
+      "causedBy": "HIND-7"
+    },
+    {
+      "key": "INC-2",
+      "summary": "Guest checkout shown to all users before launch",
+      "severity": 3,
+      "startedAt": "2026-01-12T04:20:07.904Z",
+      "durationMinutes": 30,
+      "causes": [
+        "missing-feature-flag"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/245",
+      "causedBy": "HIND-16"
+    },
+    {
+      "key": "INC-3",
+      "summary": "Payment latency spike after Friday release",
+      "severity": 3,
+      "startedAt": "2026-03-08T20:11:34.833Z",
+      "durationMinutes": 25,
+      "causes": [
+        "friday-deploy"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/280",
+      "causedBy": "HIND-36"
+    },
+    {
+      "key": "INC-4",
+      "summary": "Logins failing after manual config change",
+      "severity": 2,
+      "startedAt": "2026-03-14T23:32:01.551Z",
+      "durationMinutes": 52,
+      "causes": [
+        "config-drift"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/298",
+      "causedBy": "HIND-42"
+    },
+    {
+      "key": "INC-5",
+      "summary": "Merchant sessions lost during cache resharding",
+      "severity": 2,
+      "startedAt": "2026-04-23T18:54:43.647Z",
+      "durationMinutes": 64,
+      "causes": [
+        "cache-migration"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/337",
+      "causedBy": "HIND-58"
+    },
+    {
+      "key": "INC-6",
+      "summary": "Payment sessions dropped after cache cutover",
+      "severity": 1,
+      "startedAt": "2026-06-16T16:25:07.092Z",
+      "durationMinutes": 47,
+      "causes": [
+        "cache-migration"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/311",
+      "causedBy": "HIND-79"
+    },
+    {
+      "key": "INC-7",
+      "summary": "Search down during products table migration",
+      "severity": 2,
+      "startedAt": "2026-06-15T23:05:47.552Z",
+      "durationMinutes": 75,
+      "causes": [
+        "schema-migration-lock"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/228",
+      "causedBy": "HIND-82"
+    },
+    {
+      "key": "INC-8",
+      "summary": "Refunds double-processed after cache key change",
+      "severity": 2,
+      "startedAt": "2026-07-15T07:24:18.388Z",
+      "durationMinutes": 120,
+      "causes": [
+        "cache-migration"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/262",
+      "causedBy": "HIND-95"
+    },
+    {
+      "key": "INC-9",
+      "summary": "Checkout 500s after Friday cache deploy",
+      "severity": 2,
+      "startedAt": "2026-09-04T11:56:34.534Z",
+      "durationMinutes": 38,
+      "causes": [
+        "friday-deploy"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/239",
+      "causedBy": "HIND-113"
+    },
+    {
+      "key": "INC-10",
+      "summary": "Payouts stalled on provider timeout",
+      "severity": 3,
+      "startedAt": "2026-10-19T01:46:13.257Z",
+      "durationMinutes": 140,
+      "causes": [
+        "third-party-timeout"
+      ],
+      "postmortemUrl": null,
+      "fixPrUrl": "https://bitbucket.org/acme-pay-demo/pay/pull-requests/251",
+      "causedBy": "HIND-136"
+    }
+  ],
+  "postmortems": [
+    {
+      "incidentKey": "INC-1",
+      "title": "Postmortem INC-1: Stale card tokens served after Redis migration",
+      "body": "Impact: 95 minutes, severity 2. Trigger: HIND-7 (Cache payment provider responses in Redis). Root cause theme: cache-migration. Fixed in PR #214."
+    },
+    {
+      "incidentKey": "INC-2",
+      "title": "Postmortem INC-2: Guest checkout shown to all users before launch",
+      "body": "Impact: 30 minutes, severity 3. Trigger: HIND-16 (Show delivery estimate at checkout). Root cause theme: missing-feature-flag. Fixed in PR #245."
+    },
+    {
+      "incidentKey": "INC-3",
+      "title": "Postmortem INC-3: Payment latency spike after Friday release",
+      "body": "Impact: 25 minutes, severity 3. Trigger: HIND-36 (Move payment session cache to new Redis cluster). Root cause theme: friday-deploy. Fixed in PR #280."
+    },
+    {
+      "incidentKey": "INC-4",
+      "title": "Postmortem INC-4: Logins failing after manual config change",
+      "body": "Impact: 52 minutes, severity 2. Trigger: HIND-42 (Rate-limit password reset). Root cause theme: config-drift. Fixed in PR #298."
+    },
+    {
+      "incidentKey": "INC-5",
+      "title": "Postmortem INC-5: Merchant sessions lost during cache resharding",
+      "body": "Impact: 64 minutes, severity 2. Trigger: HIND-58 (Migrate fraud score cache to Redis cluster). Root cause theme: cache-migration. Fixed in PR #337."
+    },
+    {
+      "incidentKey": "INC-6",
+      "title": "Postmortem INC-6: Payment sessions dropped after cache cutover",
+      "body": "Impact: 47 minutes, severity 1. Trigger: HIND-79 (Shard payment session cache by merchant). Root cause theme: cache-migration. Fixed in PR #311."
+    },
+    {
+      "incidentKey": "INC-7",
+      "title": "Postmortem INC-7: Search down during products table migration",
+      "body": "Impact: 75 minutes, severity 2. Trigger: HIND-82 (Reindex catalog nightly). Root cause theme: schema-migration-lock. Fixed in PR #228."
+    },
+    {
+      "incidentKey": "INC-8",
+      "title": "Postmortem INC-8: Refunds double-processed after cache key change",
+      "body": "Impact: 120 minutes, severity 2. Trigger: HIND-95 (Add TTL to payment session cache). Root cause theme: cache-migration. Fixed in PR #262."
+    },
+    {
+      "incidentKey": "INC-9",
+      "title": "Postmortem INC-9: Checkout 500s after Friday cache deploy",
+      "body": "Impact: 38 minutes, severity 2. Trigger: HIND-113 (Upgrade Redis client for payment cache). Root cause theme: friday-deploy. Fixed in PR #239."
+    },
+    {
+      "incidentKey": "INC-10",
+      "title": "Postmortem INC-10: Payouts stalled on provider timeout",
+      "body": "Impact: 140 minutes, severity 3. Trigger: HIND-136 (Log provider decline codes). Root cause theme: third-party-timeout. Fixed in PR #251."
+    }
+  ],
+  "targets": {
+    "hero": {
+      "key": "HIND-151",
+      "files": [],
+      "createdAt": "2026-11-12T09:00:00.000Z",
+      "resolvedAt": null,
+      "incidents": [],
+      "summary": "Migrate payment session cache to Redis Cluster",
+      "description": "Move payment session storage from the single Redis node to Redis Cluster before peak season.",
+      "type": "Story",
+      "components": [
+        "payments"
+      ],
+      "labels": [
+        "cache"
+      ],
+      "estimateDays": 3
+    },
+    "quiet": {
+      "key": "HIND-152",
+      "files": [],
+      "createdAt": "2026-11-12T09:00:00.000Z",
+      "resolvedAt": null,
+      "incidents": [],
+      "summary": "Update order confirmation email copy",
+      "description": "Marketing asked for friendlier wording in the order confirmation email.",
+      "type": "Task",
+      "components": [
+        "notifications"
+      ],
+      "labels": [
+        "email"
+      ],
+      "estimateDays": 2
+    },
+    "thin": {
+      "key": "HIND-153",
+      "files": [],
+      "createdAt": "2026-11-12T09:00:00.000Z",
+      "resolvedAt": null,
+      "incidents": [],
+      "summary": "Train first learning-to-rank model",
+      "description": "Prototype a learning-to-rank model for product results.",
+      "type": "Story",
+      "components": [
+        "ml-ranking"
+      ],
+      "labels": [
+        "ml"
+      ],
+      "estimateDays": 5
+    }
+  }
+}

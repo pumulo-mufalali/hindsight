@@ -1,0 +1,102 @@
+{
+  "config.version" : "2.0",
+  "config.project.from.csv" : "true",
+  "config.encoding" : "UTF-8",
+  "config.file.id" : "f6472ef1-8e67-4fe1-a62d-f256b490c7f0",
+  "config.email.suffix" : "@",
+  "config.file.name" : "import-test-2.csv",
+  "config.field.mappings" : {
+    "Status" : {
+      "jira.field" : "status",
+      "userChanged" : "true",
+      "manualMapping" : "true"
+    },
+    "Date Resolved" : {
+      "jira.field" : "resolutiondate",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Priority" : {
+      "jira.field" : "priority",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Project Type" : {
+      "jira.field" : "project.type",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Label" : {
+      "jira.field" : "labels",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Project Name" : {
+      "jira.field" : "project.name",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Issue Type" : {
+      "jira.field" : "issuetype",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Project Key" : {
+      "jira.field" : "project.key",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Summary" : {
+      "jira.field" : "summary",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Issue Id" : {
+      "jira.field" : "issue-id",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Component" : {
+      "jira.field" : "components",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Date Created" : {
+      "jira.field" : "created",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Linked Issue" : {
+      "link.type" : "10003",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Original Estimate" : {
+      "jira.field" : "timeoriginalestimate",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    },
+    "Resolution" : {
+      "jira.field" : "resolution",
+      "userChanged" : "true",
+      "manualMapping" : "false"
+    }
+  },
+  "config.csv.file.id" : null,
+  "config.value.mappings" : {
+    "Status" : {
+      "Done" : "10005",
+      "Closed" : "6"
+    }
+  },
+  "config.delimiter" : ",",
+  "config.project" : {
+    "project.type" : "",
+    "project.key" : "",
+    "project.description" : null,
+    "project.url" : null,
+    "project.name" : "",
+    "project.lead" : null
+  },
+  "config.date.format" : "yyyy-MM-dd HH:mm"
+}
