@@ -10,4 +10,4 @@ By installing or using Hindsight ("the app"), you agree to these terms.
 4. **Your responsibility.** You are responsible for installing the app only on sites where you are allowed to, and for decisions made using its output.
 5. **Limitation of liability.** To the extent permitted by law, the author is not liable for any damages arising from use of the app.
 6. **Changes and availability.** The app may change, or stop being available, at any time.
-7. **Contact.** **[support contact]**
+7. **Contact.** crispumulo@gmail.com

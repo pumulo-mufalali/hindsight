@@ -30,4 +30,4 @@ The only personal identifier Hindsight stores is the Atlassian account ID attach
 Stored data stays in the app's Forge storage on your site while the app is installed. A user can remove their commitment at any time by unticking it. To have stored data deleted, uninstall the app or contact us at the address below.
 
 ## Contact
-Questions about this policy: **[support contact]**
+Questions about this policy: crispumulo@gmail.com
