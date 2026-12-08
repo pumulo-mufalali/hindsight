@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { jaccard, similarity, buildVectors } from '../src/core/similarity.js';
 import { quantile, pctGreaterThan } from '../src/core/stats.js';
 import { incidentRateRisk, recurringFailureRisk, durationRisk } from '../src/core/risks.js';
-import { formatDuration } from '../src/core/format.js';
+import { formatDuration, checkedAgo, baselineLine, insufficientMessage, referenceLine } from '../src/core/format.js';
 
 const item = (key, over = {}) => ({
   key, summary: '', description: '', type: 'Story', components: [], labels: [], files: [],
@@ -75,4 +75,17 @@ test('formatDuration', () => {
   assert.equal(formatDuration(47), '47 min');
   assert.equal(formatDuration(120), '2 h');
   assert.equal(formatDuration(95), '1 h 35 min');
+});
+
+test('panel wording shows n and uses the passed-in clock', () => {
+  const now = '2026-12-08T12:00:00.000Z';
+  assert.equal(checkedAgo('2026-12-08T11:59:40.000Z', now), 'Checked just now');
+  assert.equal(checkedAgo('2026-12-08T11:55:00.000Z', now), 'Checked 5 min ago');
+  assert.equal(checkedAgo('2026-12-08T09:00:00.000Z', now), 'Checked 3 h ago');
+  assert.equal(
+    baselineLine({ baseline: { incidentRate: 0.0667, historySize: 150 } }),
+    'Team baseline: 7% of 150 past items caused an incident.',
+  );
+  assert.match(insufficientMessage({ classSize: 0, needed: 8 }), /needs 8 similar finished items and found 0/);
+  assert.equal(referenceLine({ summary: 'Move cache', score: 0.62 }), 'Move cache (62% match)');
 });

@@ -65,6 +65,15 @@ export async function loadIssue(issueKey) {
   return mapWorkItem(issue, new Map(), incidentProject);
 }
 
+/** { key, projectKey } for an issue id (issue link events carry ids, not keys). */
+export async function loadIssueRef(issueId) {
+  const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}?fields=project`, {
+    headers: { Accept: 'application/json' },
+  });
+  const issue = await jiraJson(res, `Issue ${issueId}`);
+  return { key: issue.key, projectKey: issue.fields?.project?.key };
+}
+
 export async function loadHistory(projectKey) {
   const { incidentProject, historyMax, historyJql } = settings();
   const raw = await searchJql(historyJql(projectKey), ISSUE_FIELDS, historyMax);

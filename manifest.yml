@@ -16,6 +16,14 @@ modules:
       function: on-issue-updated-fn
       events:
         - avi:jira:updated:issue
+    - key: hindsight-on-issuelink-created
+      function: on-issuelink-created-fn
+      events:
+        - avi:jira:created:issuelink
+    - key: hindsight-on-issuelink-deleted
+      function: on-issuelink-deleted-fn
+      events:
+        - avi:jira:deleted:issuelink
 
   rovo:agent:
     - key: hindsight-agent
@@ -37,6 +45,15 @@ modules:
         - Run a pre-mortem on this issue
         - What went wrong last time we did work like this?
       actions:
+        - assess-risk
+
+  # Exposes assess-risk to external MCP clients (Claude, Cursor, VS Code) at
+  # https://mcp.atlassian.com/forge/f0f4b63f-36fe-45ff-9037-62c2d03181eb (ADR-008).
+  # Preview module. An admin must enable external MCP exposure per installation.
+  rovo:mcp:
+    - key: hindsight-mcp
+      name: Hindsight
+      tools:
         - assess-risk
 
   action:
@@ -62,6 +79,10 @@ modules:
       handler: index.onIssueUpdated
     - key: assess-risk-fn
       handler: index.assessRiskAction
+    - key: on-issuelink-created-fn
+      handler: index.onIssueLinkCreated
+    - key: on-issuelink-deleted-fn
+      handler: index.onIssueLinkDeleted
 
 resources:
   - key: panel
@@ -74,6 +95,15 @@ permissions:
     - search:confluence
 
 app:
+  # Required with rovo:mcp from 2027-01-05. Limits: tag ≤ 8, description ≤ 100, keywords ≤ 50 combined.
+  rovo:
+    tag: hind
+    description: Pre-mortem for Jira work from your team's history of incidents and delivery times
+    keywords:
+      - pre-mortem
+      - risk
+      - incidents
+      - estimates
   runtime:
     name: nodejs22.x
   id: ari:cloud:ecosystem::app/f0f4b63f-36fe-45ff-9037-62c2d03181eb

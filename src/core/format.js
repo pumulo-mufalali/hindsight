@@ -19,6 +19,52 @@ export function headline(assessment) {
   return `${assessment.risks.length} risk${assessment.risks.length > 1 ? 's' : ''} from ${classSize} similar past changes`;
 }
 
+export const RISK_LABEL = {
+  INCIDENT_RATE: 'Incident rate',
+  RECURRING_FAILURE: 'Recurring cause',
+  DURATION: 'Estimate vs history',
+};
+
+/** Body of the QUIET state: silence is deliberate, not a failure (SPEC §4). */
+export function quietMessage() {
+  return 'None of the warning signs passed the evidence bar for this work, so there is nothing to flag.';
+}
+
+/** Body of the INSUFFICIENT_HISTORY state: what is missing and how to get there. */
+export function insufficientMessage(assessment) {
+  const { classSize, needed } = assessment;
+  return `Hindsight compares new work with finished work in this project. It needs ${needed} similar finished items and found ${classSize}. Components and labels on issues help it find matches.`;
+}
+
+export function baselineLine(assessment) {
+  const { incidentRate, historySize } = assessment.baseline;
+  return `Team baseline: ${pct(incidentRate)} of ${historySize} past items caused an incident.`;
+}
+
+export function referenceLine(ref) {
+  return `${ref.summary} (${pct(ref.score)} match)`;
+}
+
+/** "just now", "5 min ago". `now` is passed in: the core has no clock. */
+export function ago(at, now) {
+  const minutes = Math.max(0, Math.round((Date.parse(now) - Date.parse(at)) / 60_000));
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} h ago`;
+  return `${Math.round(hours / 24)} d ago`;
+}
+
+export const checkedAgo = (generatedAt, now) => `Checked ${ago(generatedAt, now)}`;
+
+export const committedAgo = (commitment, now) => `committed ${ago(commitment.at, now)}`;
+
+/** Panel line for the scorecard (SPEC §7). null when there is nothing to report. */
+export function scorecardLine({ flagged, total }) {
+  if (!total) return null;
+  return `Hindsight flagged ${flagged} of the last ${total} incident${total > 1 ? 's' : ''} linked to assessed work.`;
+}
+
 export function riskSentence(risk) {
   const e = risk.evidence;
   switch (risk.type) {
@@ -52,7 +98,7 @@ export function assessmentText(assessment, commitments = {}) {
     lines.push(`   Plan${committed ? ' (committed)' : ''}: ${committed?.plan ?? risk.plan}`);
   });
   if (assessment.referenceClass.length) {
-    lines.push('', `Closest past work: ${assessment.referenceClass.map((r) => `${r.key} (${r.score})`).join(', ')}`);
+    lines.push('', `Closest past work: ${assessment.referenceClass.map((r) => `${r.key} (${pct(r.score)} match)`).join(', ')}`);
   }
   return lines.join('\n');
 }

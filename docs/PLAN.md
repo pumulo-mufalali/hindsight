@@ -2,7 +2,7 @@
 
 ## Now
 
-**M2: demo data on the site.** CSV import done and verified. Remaining: the user runs `scripts/seed/load.js --bitbucket-only`; then Claude creates the postmortems and remote links through the Atlassian MCP.
+**M6: judge-proofing.** M2–M5 finished on 2026-12-08: demo data, panel polish, the MCP bonus feature (verified from Claude Code; the bonus rules are confirmed in HACKATHON.md) and the scorecard (verified live). Open items carried forward: the MCP demo take (M7) and the scorecard demo story (M7). Next: the user decides how judges see history (A: guest access to the demo site, recommended; or B: a loader), then the production deploy and README install section.
 
 ## Workflow for every task
 
@@ -36,34 +36,42 @@
 - [x] `scripts/seed/load.js` written: Bitbucket repo + merged PRs, postmortems in `PM`, remote links on incidents; dry-run passes (2026-12-07). The HIND→INC links already come from the CSV.
 - [x] Decided: real public Bitbucket demo repo (ADR-007) (2026-12-07)
 - [x] Atlassian MCP connected in Claude Code (user scope, OAuth by the user). Claude can read and write the site directly; real keys saved in `seed/real-keys.json` (2026-12-07)
-- [ ] User: Bitbucket workspace + Bitbucket-scoped token, then runs `node scripts/seed/load.js --bitbucket-only` (no Jira token needed)
-- [ ] Claude, via MCP: postmortem pages in `PM` + remote links incident → PR and → postmortem, using the PR URLs in `seed/load-state.json`
-- [ ] Check that the hero panel shows working Fix PR and Postmortem links (verifies A7 `Link`, A8 Confluence)
+- [x] User: Bitbucket workspace `pumulo-hindsight` (project `DEMO`) + Bitbucket-scoped token, ran `node scripts/seed/load.js --bitbucket-only`: public repo `acme-pay` with 10 merged PRs (#1–10) (2026-12-08)
+- [x] Claude, via MCP: 10 postmortem pages in `PM` (labelled demo data) + remote links on INC-2…11: "fixed by" PR (link ids 10000–10009) and "postmortem" (10010–10019). URLs in `seed/load-state.json` (2026-12-08)
+- [x] The hero panel shows Fix PR and Postmortem links on risks 1 and 2 (INC-7, INC-9); the numbers are unchanged (verifies A7 `Link`) (2026-12-08)
 - [x] On the site, the hero HIND-156 shows the same 3 risks, with the same numbers, as `npm test` (2026-12-06)
 - [x] All three SPEC §9 states on the live site: HIND-156 RISKS (3), HIND-157 QUIET, HIND-158 INSUFFICIENT_HISTORY (2026-12-07)
 - [x] Real demo keys in the docs: hero **HIND-156**, quiet **HIND-157**, thin **HIND-158** (2026-12-06)
 
-### M3: Panel quality (Dec 10–12)
-- [ ] Trigger verified (A2): moving the hero to In Progress caches an assessment
-- [ ] Panel design pass: hierarchy, spacing, empty and error states, loading under 3 s on a cached assessment
-- [ ] Editable plan text before committing (SPEC §7)
-- [ ] Commitment shows who and when
-- [ ] Add **Components** and **Original estimate** to the HIND work type layout, so the demo shows the estimate the duration risk talks about (values exist but are hidden)
+### M3: Panel quality (Dec 10–12) ✅ done Dec 8
+- [x] Trigger verified (A2): moving the hero to In Progress caches an assessment (2026-12-08; HIND-156 moved back to To Do afterwards)
+- [x] Panel design pass: heading, severity-coloured labels, card layout with an "If-then plan" label, quiet / insufficient / error / loading states, Refresh spinner, "Checked N min ago" footer. All wording is in format.js (2026-12-08). A cached load is 2 KVS reads, not timed separately.
+- [x] Editable plan text before committing (SPEC §7): Edit plan → TextArea → Commit; cleaned by `normalizePlan` (2026-12-08)
+- [x] Commitment shows who and when: User avatar and name + "committed just now"; unticking restores the suggestion (2026-12-08)
+- [x] Add **Components** and **Original estimate** to the HIND work type layout, so the demo shows the estimate the duration risk talks about (values exist but are hidden). 2026-12-08: Estimation switched to **Time** (Space settings → Features); HIND-156 Details now shows "Original estimate 3d". This team-managed space has no Components toggle, so Components is skipped; the stored values are still read by the app (HIND-156: `payments`, 3d).
 
-### M4: Rovo agent (Dec 13–14)
-- [ ] Agent visible in Rovo chat; "Run a pre-mortem on HIND-151" works (A3, A4)
-- [ ] Agent reports numbers exactly as the action returns them (check 5 prompts)
-- [ ] Only if done and cheap: MCP tool, after its module syntax is verified (ADR-006)
+### M4: Bonus feature: Atlassian MCP tool (Dec 13–14), ADR-008
+- [x] ~~Agent visible in Rovo chat~~: blocked, because Rovo can't be enabled on an org registered with a public email domain (A10). The agent stays in the manifest for judges' sites. (2026-12-08)
+- [x] `rovo:mcp` module exposing `assess-risk`, plus `app.rovo` metadata (tag `hind`): lint clean, deployed, installs up to date (2026-12-08)
+- [x] User: enable external MCP exposure ("Enable tools") on both Hindsight installs (admin → Apps → Sites → pumulo-hindsight → Connected apps → View app details) (2026-12-08)
+- [x] User: copied the Devpost page; docs/HACKATHON.md rewritten from it. The MCP bonus test is "a Forge app exposing an MCP server", which we meet (2026-12-08)
+- [x] Connect Claude Code to `https://mcp.atlassian.com/forge/f0f4b63f-36fe-45ff-9037-62c2d03181eb` (user scope, server `hindsight`); HIND-156/157/158 return the panel's numbers exactly (A4, A15) (2026-12-08)
+- [ ] Demo take for the video: a fresh Claude (or other MCP client) chat, "Run a pre-mortem on HIND-156", showing the tool call and the answer
 
-### M5: Learning loop (Dec 15–16)
-- [ ] Incident linked to an assessed issue → scorecard entry (SPEC §7)
-- [ ] Scorecard line in the panel ("Hindsight flagged 4 of the last 5 incidents")
+### M5: Learning loop (Dec 15–16) ✅ done Dec 8
+- [x] Incident linked to an assessed issue → scorecard entry; unlinking removes it (SPEC §7). Verified live: INC-11 ↔ HIND-156 added, then removed (A16) (2026-12-08)
+- [x] Scorecard line in the panel ("Hindsight flagged f of the last n incidents linked to assessed work"), shown only when entries exist (2026-12-08). The rendered line hasn't been seen on screen yet; check it during the M7 demo setup.
+- [ ] Demo story for the scorecard (M7): which assessed item gets an incident in the video, without spoiling HIND-156 as the "about to start" hero
 
 ### M6: Judge-proofing (Dec 17–18)
+- [ ] **Decide how judges see history** (HACKATHON.md "Implications" 1): on a fresh site the panel correctly shows INSUFFICIENT_HISTORY. Options: guest access to `pumulo-hindsight`, or a one-command loader of the demo data into the judge's own site. Needs the user's decision.
 - [ ] Fresh site: install from the distribution link, follow DEMO.md word for word
 - [ ] Errors are readable; with no history the panel shows INSUFFICIENT_HISTORY, not a crash
 - [ ] README install section final
-- [ ] Deploy to the **production** environment and install that on the demo site and for judges (we've been using `development`)
+- [x] Deploy to the **production** environment: version 2.0.0, lint clean (2026-12-08)
+- [x] Privacy policy and terms drafted from what the app actually stores: `PRIVACY.md`, `TERMS.md` (2026-12-08). The GitHub repo is private, so the user publishes them in a public Bitbucket repo `pumulo-hindsight/hindsight-legal` with the support contact filled in.
+- [ ] User: create the installation link in the developer console (Distribution → "Sharing with anyone"; personal data = **Yes**, because commitments store account IDs); put it in README and Devpost
+- [ ] Switch the demo site from `development` to `production` right before recording (Dec 19), so the video has no DEV badge. After switching, an admin clicks "Enable tools" again for the production install (MCP). The MCP tool name changes from `assess-risk_development`.
 - [ ] **Before Jan 5, 2027:** dev site `pumulo-hindsight` has Standard trials whose next bill date is Jan 6, 2027. Switch Jira, JSM and Confluence to **Free** via admin → Billing → Manage Plan, then re-check that the demo still works. Judging runs Jan 5 – Feb 3.
 
 ### M7: Video and submission (Dec 19–21; Dec 22 is buffer only)
@@ -80,3 +88,5 @@
 - Monte Carlo forecast for epics
 - MCP server exposure (see ADR-006)
 - `jira:issueContext` glance instead of, or in addition to, the issue panel
+- Marketplace bonus: "submitted for listing" with a review ticket counts. Needs a Marketplace partner profile, a privacy policy and a listing. Only if M6 finishes early.
+- Teamwork Graph bonus: read context through the TWG API (for example, people and decisions linked to similar past work)

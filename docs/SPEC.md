@@ -112,11 +112,20 @@ Every risk has: `type`, `evidence` (counts, always including n), `story` (one in
 | `maxRisks` | 3 | |
 | `startStatuses` | `["In Progress"]` | statuses that trigger an assessment |
 | `cacheTtlMinutes` | 60 | |
+| `referenceClassPreview` | 5 | items listed under "Why these N?" |
+| `planMaxLength` | 280 | characters kept from an edited plan (§7) |
+| `scorecard.maxEntries` | 200 | entries kept per project (§7) |
+| `scorecard.window` | 10 | newest entries summarised in the panel line (§7) |
 
 ## 7. Commitments and scorecard
 
 - **Commit:** the user ticks a risk's plan (optionally editing the text). It is stored at `commitments:<issueKey>` as `{ [riskType]: { plan, accountId, at } }`. Unticking removes the entry.
-- **Scorecard** *(M5)*: when an incident gets linked to an issue with a stored assessment, append `{ incidentKey, issueKey, flagged: assessment.status === "RISKS", at }` to `scorecard:<projectKey>`.
+- **Editing:** "Edit plan" opens the suggested plan as text. The user's text is cleaned by `normalizePlan`: whitespace is collapsed and trimmed, and the text is cut to `planMaxLength` characters. If nothing is left, the suggested plan is used. `riskType` must be one of the three risk types, or the commit is refused.
+- **Shown:** a committed plan shows who committed (their Atlassian user) and when ("committed 5 min ago").
+- **Scorecard** *(M5)*: when an incident gets linked to an issue with a stored assessment, append `{ incidentKey, issueKey, flagged: assessment.status === "RISKS", status, at }` to `scorecard:<projectKey>`.
+  - Trigger: `avi:jira:created:issuelink`. The payload gives `sourceIssueId` and `destinationIssueId`; exactly one side must be in the incident project and the other must have a stored assessment, otherwise nothing is recorded.
+  - One entry per (incident, issue) pair: linking the same pair again does not add a second entry. Deleting the link (`avi:jira:deleted:issuelink`) removes that pair's entry, so a mistaken link doesn't stay on the record. The list keeps the newest `scorecard.maxEntries`.
+  - Panel line, shown only when at least one entry exists: "Hindsight flagged *f* of the last *n* incidents linked to assessed work", over the newest `scorecard.window` entries. An assessment that was QUIET or INSUFFICIENT_HISTORY counts as not flagged: the scorecard never flatters the tool.
 
 ## 8. Output: the Assessment object
 

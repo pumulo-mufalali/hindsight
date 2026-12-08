@@ -14,6 +14,8 @@ export const CONFIG = Object.freeze({
   startStatuses: Object.freeze(['In Progress']),
   cacheTtlMinutes: 60,
   referenceClassPreview: 5,
+  planMaxLength: 280,
+  scorecard: Object.freeze({ maxEntries: 200, window: 10 }),
 });
 
 // If-then plans for known cause themes (SPEC §5.2). Anything else gets the generic plan.

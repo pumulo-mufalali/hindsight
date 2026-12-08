@@ -1,14 +1,40 @@
-# Codegeist 2026: the rules as we understand them
+# Codegeist 2026: the rules
 
-> Devpost blocks automated reading, so this comes from third-party summaries (Dec 6, 2026). **Check every line against https://codegeist2026.devpost.com/rules before submitting.**
+> Copied by the user from the Devpost overview page on 2026-12-08 (the page is https://codegeist2026.devpost.com; Devpost blocks automated reading). Quotes are verbatim. The full legal rules ("View full rules") have not been read. Check them before submitting for anything not covered here, such as stacking bonuses or eligibility.
 
-- **Theme:** "Build with Context. Ship with Confidence." Context-aware apps that use team context to help people ship.
-- **Must:** run on Forge and integrate with at least one of Jira, Confluence, JSM, Bitbucket, Teamwork Graph, or Rovo. New projects are allowed.
-- **Categories (pick one):** software teams / business teams / specialized industries. Prizes $15k / $8k / $5k. **We enter: software teams.**
-- **Bonus prizes** ($1,500 each, 6 winners per category): Rovo/assignable agents, Atlassian MCP, Teamwork Graph, Marketplace published. Reportedly **one bonus per submission**. **We target the Rovo agent bonus** (ADR-006).
-- **Judging (20% each):** technical implementation, design, potential impact, originality, presentation. There is a pass/fail gate first: theme fit and Forge use.
-- **Submission:** a working install link + test instructions + sample scenario; a public YouTube video under 5 min showing the app working, including the bonus feature; a technology explanation; the category; bonus materials.
-- **Deadline:** Dec 22, 2026, 12:00 PT (some sources say Dec 23 in other time zones). **Our internal deadline: Dec 21.**
-- **Judging:** Jan 5 – Feb 3, 2027. Winners around Feb 15, 2027.
+## Deadline
+- **Dec 22, 2026 @ 10:00pm GMT+2** (= 12:00 PT). **Our internal deadline: Dec 21.**
 
-Sources: reconscribe.com/atlassian-codegeist-2026, hack123.henryht.sh/en/h/atlassian-codegeist-2026, internshala.com (Codegeist 2026 listing).
+## What to build
+- "Build an app using Atlassian's Forge platform and integrate with at least one Atlassian product or platform capability (Jira, Confluence, Jira Service Management, Bitbucket, Teamwork Graph, Rovo)". We use Jira, JSM and Confluence.
+- Theme: "Build an app on Atlassian's Forge platform that uses that context to help teams ship with confidence – whether that's surfacing the right knowledge at the right moment, connecting work across silos, or turning organizational data into a decision that actually moves work forward."
+- **Category: Apps for Software Teams**: "Give dev teams the context to ship with confidence. Think smarter code reviews, deployment awareness, issue triage that actually understands what matters." Prizes: 1st $15,000 (3 winners), 2nd $8,000 (3), 3rd $5,000 (3).
+
+## Bonus prizes ($1,500 each, 6 winners each)
+| Bonus | Official test | Us |
+|---|---|---|
+| Best Agents: Rovo/Assignable agents | "use a Forge app including the rovo:agent module, the rovo:agentConnector module, or apps with reusable rovo:skill and rovo:action modules that other agents can invoke as tools" | We ship `rovo:agent` + `action`, but Rovo can't be enabled on our demo org (A10), so we can't demo it. |
+| **Best app with Atlassian MCP** | "use a Forge app exposing an MCP server" | **Our target (ADR-008).** `rovo:mcp` exposes `assess-risk`; verified from Claude Code on 2026-12-08 (A15). |
+| Best apps with Teamwork Graph integration | "connects data into the graph and/or consumes data from the TWG API" | Not used. |
+| Best Marketplace published app | "must be published to the Marketplace or submitted for listing. Provide either the link to the listing or link to the Marketplace review ticket." | Not planned (parking lot). |
+
+- The page says to "Identify which category and bonus prizes you are submitting to", in the plural. It does not say whether one submission can win more than one bonus. The full rules may.
+
+## What to submit
+- **Access:** "Provide access and include all necessary instructions to an installation link for the judges and review team to test your application." (Forge: "Start sharing your app".)
+- **Demo video:** "under 5 minutes", "demonstrates your project and any relevant bonus prize specifics", on YouTube, public.
+- **Category and bonuses**, with "any necessary materials for the bonus prizes".
+- **Explanation:** "Describe how your project meets the main technology requirement."
+- Complete the whole Devpost form before the deadline.
+
+## Judging (20% each)
+- **Technological Implementation:** "Does the app feel like a genuine, working, non-trivial implementation when tested, not just a shallow wrapper or a single hardcoded demo path?"
+- **Design:** "Does the project deliver a complete, coherent product experience — not just a technical proof of concept?"
+- **Potential Impact:** "Does the project make a credible, specific case for solving a real problem for a real audience — and does the solution actually address that problem based on what's demonstrated?"
+- **Innovation/Idea:** "How creative and novel is the concept and does the project differ from existing concepts?"
+- **Presentation:** "Does the video clearly demonstrate the project working end-to-end? Does the pitch communicate what problem is solved, who it's for, and why it matters? Is the overall presentation easy to follow?"
+
+## Implications for us
+1. **Judges need history to see anything.** On a judge's own fresh site, Hindsight correctly shows INSUFFICIENT_HISTORY. That is honest, but it shows nothing of the product. Judges need a site that has history: our demo site (guest access), or a one-command way to load the demo data into their site. To be decided in M6.
+2. **"Not a single hardcoded demo path"**: say clearly in the submission that every number is computed live from whatever Jira/JSM history the site has; nothing about HIND-156 is special-cased. Show HIND-157 (quiet) and HIND-158 (insufficient) as proof.
+3. **The MCP bonus test is simply "a Forge app exposing an MCP server"**, which we meet. The video must show it ("bonus prize specifics").
