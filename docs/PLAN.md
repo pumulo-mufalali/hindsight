@@ -67,10 +67,10 @@
 - [ ] **Decide how judges see history** (HACKATHON.md "Implications" 1): on a fresh site the panel correctly shows INSUFFICIENT_HISTORY. Options: guest access to `pumulo-hindsight`, or a one-command loader of the demo data into the judge's own site. Needs the user's decision.
 - [ ] Fresh site: install from the distribution link, follow DEMO.md word for word
 - [ ] Errors are readable; with no history the panel shows INSUFFICIENT_HISTORY, not a crash
-- [ ] README install section final
+- [x] README install section: install link, panel, MCP setup, what a site needs for Hindsight to speak, demo data, privacy (2026-12-08). Add the judge-access instructions once that is decided.
 - [x] Deploy to the **production** environment: version 2.0.0, lint clean (2026-12-08)
 - [x] Privacy policy and terms drafted from what the app actually stores: `PRIVACY.md`, `TERMS.md` (2026-12-08). The GitHub repo is private, so the user publishes them in a public Bitbucket repo `pumulo-hindsight/hindsight-legal` with the support contact filled in.
-- [ ] User: create the installation link in the developer console (Distribution → "Sharing with anyone"; personal data = **Yes**, because commitments store account IDs); put it in README and Devpost
+- [x] User: created the installation link (Distribution → "Sharing with anyone", Jira + Confluence, personal data = **Yes**, policies on Bitbucket `hindsight-legal`). It's in README (2026-12-08). Still to do: put it in Devpost (M7).
 - [ ] Switch the demo site from `development` to `production` right before recording (Dec 19), so the video has no DEV badge. After switching, an admin clicks "Enable tools" again for the production install (MCP). The MCP tool name changes from `assess-risk_development`.
 - [ ] **Before Jan 5, 2027:** dev site `pumulo-hindsight` has Standard trials whose next bill date is Jan 6, 2027. Switch Jira, JSM and Confluence to **Free** via admin → Billing → Manage Plan, then re-check that the demo still works. Judging runs Jan 5 – Feb 3.
 
