@@ -9,6 +9,7 @@
 //   BITBUCKET_TOKEN    Bitbucket-scoped API token: repository read/write/admin, pull request read/write
 //   BB_WORKSPACE       Bitbucket workspace id, e.g. pumulo-hindsight
 //   BB_REPO            repo slug (default: acme-pay)
+//   BB_PROJECT_KEY     Bitbucket project to create the repo in (a new workspace needs one), e.g. DEMO
 //   SITE               default: https://pumulo-hindsight.atlassian.net
 //
 // Usage:
@@ -74,6 +75,7 @@ async function http(method, url, auth, body) {
     method,
     headers: { Authorization: auth, Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(60_000), // a dropped connection fails instead of hanging; re-run resumes
   });
   const text = await res.text();
   if (!res.ok) throw new Error(`${method} ${url} → ${res.status}: ${text.slice(0, 500)}`);
@@ -104,6 +106,7 @@ async function ensureRepo() {
   log(`creating public repo ${WS}/${REPO}`);
   await bb('POST', `/repositories/${WS}/${REPO}`, {
     scm: 'git', is_private: false,
+    ...(process.env.BB_PROJECT_KEY ? { project: { key: process.env.BB_PROJECT_KEY } } : {}),
     description: 'DEMO DATA for the Hindsight Codegeist 2026 entry. Not a real product.',
   });
   return true;
@@ -134,10 +137,27 @@ async function pushBranches(plan) {
   if (!DRY) rmSync(dir, { recursive: true, force: true });
 }
 
+// PRs that already exist, by source branch. An interrupted run may have created (and merged) a PR
+// without saving it to load-state.json; reusing it avoids "branch not found" on the re-run.
+async function existingPullRequests() {
+  if (DRY) return new Map();
+  const res = await bb('GET', `/repositories/${WS}/${REPO}/pullrequests?state=OPEN&state=MERGED&pagelen=50`);
+  return new Map((res.values ?? []).map((pr) => [pr.source?.branch?.name, pr]));
+}
+
 async function ensurePullRequests(plan, state, incidentKeys) {
+  const existing = await existingPullRequests();
   for (const p of plan) {
     if (state.prs[p.seedIncident]) continue;
     const realInc = incidentKeys.get(p.seedIncident) ?? p.seedIncident;
+    const found = existing.get(p.branch);
+    if (found) {
+      if (found.state === 'OPEN') await bb('POST', `/repositories/${WS}/${REPO}/pullrequests/${found.id}/merge`, { merge_strategy: 'merge_commit' });
+      state.prs[p.seedIncident] = found.links.html.href;
+      saveState(state);
+      log(`PR for ${realInc}: ${state.prs[p.seedIncident]} (already existed)`);
+      continue;
+    }
     const pr = await bb('POST', `/repositories/${WS}/${REPO}/pullrequests`, {
       title: p.prTitle,
       description: `Fixes ${realInc}. Demo data for Hindsight.`,
