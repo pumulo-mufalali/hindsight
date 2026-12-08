@@ -34,6 +34,18 @@
 - **Innovation/Idea:** "How creative and novel is the concept and does the project differ from existing concepts?"
 - **Presentation:** "Does the video clearly demonstrate the project working end-to-end? Does the pitch communicate what problem is solved, who it's for, and why it matters? Is the overall presentation easy to follow?"
 
+## Judge access: facts gathered 2026-12-08 (for the M6 decision)
+Verified on support.atlassian.com (jira-cloud-administration pages):
+- **Guest access is paid-only:** "Guest access is only available in Standard, Premium, and Enterprise plans." Guests are invited by **email**, need an Atlassian account, and are limited to one Jira space.
+- **No public Jira spaces on Free:** "Spaces from Free Jira sites can't be opened to the public." On paid plans, the Browse permission can be set to Public.
+- **Free permissions are fixed:** "Space permissions, roles, and work-level security aren't customizable in Jira Free." Moving to Free removes anonymous access.
+- **Free sites can be deactivated:** "Atlassian reserves the right to deactivate Free Jira Cloud sites due to inactivity."
+- **Access requests:** "Site admins can also approve site access requests" (Settings → User management → Approve requests). How an outsider submits one, and whether this works on Free, is not documented on the pages read.
+
+Not verified (the pages 404'd or rendered empty): whether **invite links** exist and their scope, and the **Free user limits**. These are commonly quoted as 10 users for Jira and Confluence and 3 agents for JSM. Check them in admin.atlassian.com → Billing before deciding.
+
+**Consequence:** option A (judges use our site) fits poorly with switching to Free before Jan 5. On Free, every judge would need a full user seat (count-limited), there are no guests and no public access. Keeping a paid plan through Feb 3 costs money. Option B (judges import the demo CSV into their own site) avoids this but asks more of the judges.
+
 ## Implications for us
 1. **Judges need history to see anything.** On a judge's own fresh site, Hindsight correctly shows INSUFFICIENT_HISTORY. That is honest, but it shows nothing of the product. Judges need a site that has history: our demo site (guest access), or a one-command way to load the demo data into their site. To be decided in M6.
 2. **"Not a single hardcoded demo path"**: say clearly in the submission that every number is computed live from whatever Jira/JSM history the site has; nothing about HIND-156 is special-cased. Show HIND-157 (quiet) and HIND-158 (insufficient) as proof.

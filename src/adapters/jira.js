@@ -14,7 +14,11 @@ export const settings = () => ({
 });
 
 async function jiraJson(res, what) {
-  if (!res.ok) throw new Error(`${what} failed: ${res.status} ${await res.text()}`);
+  if (!res.ok) {
+    const error = new Error(`${what} failed: ${res.status} ${await res.text()}`);
+    error.status = res.status; // format.loadErrorText turns this into a readable sentence
+    throw error;
+  }
   return res.json();
 }
 

@@ -162,10 +162,9 @@ function App() {
 
   if (error) {
     return (
-      <SectionMessage appearance="error" title="Hindsight couldn't read this project's history">
+      <SectionMessage appearance="error" title="Hindsight couldn't load">
         <Stack space="space.100">
-          <Text>Try again in a moment. If it keeps failing, check that the app is installed for this project.</Text>
-          <Subtle>{error}</Subtle>
+          <Text>{error}</Text>
           <Inline><Button onClick={() => load(true)}>Try again</Button></Inline>
         </Stack>
       </SectionMessage>

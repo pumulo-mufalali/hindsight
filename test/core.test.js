@@ -89,3 +89,12 @@ test('panel wording shows n and uses the passed-in clock', () => {
   assert.match(insufficientMessage({ classSize: 0, needed: 8 }), /needs 8 similar finished items and found 0/);
   assert.equal(referenceLine({ summary: 'Move cache', score: 0.62 }), 'Move cache (62% match)');
 });
+
+test('loadErrorText is readable and never leaks a raw response', async () => {
+  const { loadErrorText } = await import('../src/core/format.js');
+  assert.equal(loadErrorText('HIND-9', 404), "Hindsight can't see HIND-9: it doesn't exist, or the app has no permission to read it.");
+  assert.match(loadErrorText('HIND-9', 403), /can't see HIND-9/);
+  assert.match(loadErrorText('HIND-9', 429), /Try again in a minute/);
+  assert.match(loadErrorText('HIND-9', 500), /Jira returned 500/);
+  assert.equal(loadErrorText('HIND-9'), "Hindsight couldn't read the history for HIND-9. Try again in a moment.");
+});

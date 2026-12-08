@@ -142,7 +142,9 @@ Assessment {
 }
 ```
 
-User-facing wording is produced only by `src/core/format.js`, so the panel and Rovo say the same thing.
+User-facing wording is produced only by `src/core/format.js`, so the panel, Rovo and the MCP tool say the same thing.
+
+**Errors.** A failed load is never shown as a raw API response. `loadErrorText(issueKey, status)` gives one readable sentence: 404/403 means "can't see the issue (doesn't exist or no permission)"; 401 means "not authorised, reinstall"; 429 means "try again in a minute"; anything else means "couldn't read the history, try again". The panel shows it in its error state; the MCP tool and Rovo action return it as their text result.
 
 ## 9. Acceptance criteria (encoded in test/acceptance.test.js)
 

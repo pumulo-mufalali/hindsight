@@ -59,6 +59,16 @@ export const checkedAgo = (generatedAt, now) => `Checked ${ago(generatedAt, now)
 
 export const committedAgo = (commitment, now) => `committed ${ago(commitment.at, now)}`;
 
+/** A readable sentence for a failed load, from the HTTP status Jira returned (SPEC §8). */
+export function loadErrorText(issueKey, status) {
+  if (status === 404 || status === 403) {
+    return `Hindsight can't see ${issueKey}: it doesn't exist, or the app has no permission to read it.`;
+  }
+  if (status === 401) return 'Hindsight is not authorised on this site. Ask an admin to reinstall or re-consent the app.';
+  if (status === 429) return 'Jira is limiting requests right now. Try again in a minute.';
+  return `Hindsight couldn't read the history for ${issueKey}${status ? ` (Jira returned ${status})` : ''}. Try again in a moment.`;
+}
+
 /** Panel line for the scorecard (SPEC §7). null when there is nothing to report. */
 export function scorecardLine({ flagged, total }) {
   if (!total) return null;

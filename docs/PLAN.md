@@ -66,7 +66,9 @@
 ### M6: Judge-proofing (Dec 17–18)
 - [ ] **Decide how judges see history** (HACKATHON.md "Implications" 1): on a fresh site the panel correctly shows INSUFFICIENT_HISTORY. Options: guest access to `pumulo-hindsight`, or a one-command loader of the demo data into the judge's own site. Needs the user's decision.
 - [ ] Fresh site: install from the distribution link, follow DEMO.md word for word
-- [ ] Errors are readable; with no history the panel shows INSUFFICIENT_HISTORY, not a crash
+- [x] Errors are readable; with no history the panel shows INSUFFICIENT_HISTORY, not a crash. `loadErrorText` (SPEC §8) is used by the panel, the MCP tool and the triggers. Verified via MCP: HIND-99999 → "Hindsight can't see HIND-99999: it doesn't exist, or the app has no permission to read it." (2026-12-08)
+- [x] Judge-access research recorded in HACKATHON.md (2026-12-08). Free plans have no guests and no public spaces; user limits and invite links are unverified.
+- [ ] Redeploy **production** before the switch on Dec 19 (production is still 2.0.0, from before the error handling)
 - [x] README install section: install link, panel, MCP setup, what a site needs for Hindsight to speak, demo data, privacy (2026-12-08). Add the judge-access instructions once that is decided.
 - [x] Deploy to the **production** environment: version 2.0.0, lint clean (2026-12-08)
 - [x] Privacy policy and terms drafted from what the app actually stores: `PRIVACY.md`, `TERMS.md` (2026-12-08). The GitHub repo is private, so the user publishes them in a public Bitbucket repo `pumulo-hindsight/hindsight-legal` with the support contact filled in.

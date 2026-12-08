@@ -1,7 +1,7 @@
 // Forge entry points. Thin wiring only: no logic here (ADR-002).
 
 import Resolver from '@forge/resolver';
-import { CONFIG, assessmentText, isRiskType, normalizePlan } from './core/index.js';
+import { CONFIG, assessmentText, isRiskType, normalizePlan, loadErrorText } from './core/index.js';
 import {
   getAssessment, getCommitments, setCommitment, getScorecard, recordIncidentLink, removeIncidentLink,
 } from './service/assessIssue.js';
@@ -11,12 +11,17 @@ const resolver = new Resolver();
 
 resolver.define('getAssessment', async ({ payload, context }) => {
   const issueKey = context.extension.issue.key;
-  const [assessment, commitments, scorecard] = await Promise.all([
-    getAssessment(issueKey, { force: Boolean(payload?.force) }),
-    getCommitments(issueKey),
-    getScorecard(issueKey),
-  ]);
-  return { assessment, commitments, scorecard };
+  try {
+    const [assessment, commitments, scorecard] = await Promise.all([
+      getAssessment(issueKey, { force: Boolean(payload?.force) }),
+      getCommitments(issueKey),
+      getScorecard(issueKey),
+    ]);
+    return { assessment, commitments, scorecard };
+  } catch (e) {
+    console.warn(`hindsight: panel load failed for ${issueKey}: ${e.message}`);
+    throw new Error(loadErrorText(issueKey, e.status));
+  }
 });
 
 resolver.define('setCommitment', async ({ payload, context }) => {
@@ -37,8 +42,12 @@ export async function onIssueUpdated(event) {
     (item) => item.field === 'status' && CONFIG.startStatuses.includes(item.toString),
   );
   if (!started) return;
-  const assessment = await getAssessment(event.issue.key, { force: true });
-  console.log(`hindsight: assessed ${event.issue.key} on start: ${assessment?.status}, ${assessment?.risks?.length ?? 0} risks`);
+  try {
+    const assessment = await getAssessment(event.issue.key, { force: true });
+    console.log(`hindsight: assessed ${event.issue.key} on start: ${assessment?.status}, ${assessment?.risks?.length ?? 0} risks`);
+  } catch (e) {
+    console.warn(`hindsight: assessment on start failed for ${event.issue?.key}: ${e.message}`);
+  }
 }
 
 // ---- Trigger: scorecard when an incident gets linked (SPEC §7) ----
@@ -67,6 +76,11 @@ export async function assessRiskAction(payload) {
   if (!/^[A-Z][A-Z0-9_]+-\d+$/.test(issueKey)) {
     return 'Please give a Jira issue key, for example HIND-156.';
   }
-  const [assessment, commitments] = await Promise.all([getAssessment(issueKey), getCommitments(issueKey)]);
-  return assessmentText(assessment, commitments);
+  try {
+    const [assessment, commitments] = await Promise.all([getAssessment(issueKey), getCommitments(issueKey)]);
+    return assessmentText(assessment, commitments);
+  } catch (e) {
+    console.warn(`hindsight: assess-risk failed for ${issueKey}: ${e.message}`);
+    return loadErrorText(issueKey, e.status);
+  }
 }
