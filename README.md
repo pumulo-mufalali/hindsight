@@ -17,6 +17,8 @@ Built on Atlassian Forge for Codegeist 2026. It uses Jira (work items), Jira Ser
 2. **Open any Jira issue**, click the **Apps** (hexagon) button and choose **Hindsight**. Moving an issue to *In Progress* also assesses it automatically.
 3. **Optional, MCP:** a site admin goes to admin.atlassian.com → **Apps** → **Sites** → *your site* → **Connected apps** → Hindsight → **View app details** → **Enable tools**. Then add `https://mcp.atlassian.com/forge/f0f4b63f-36fe-45ff-9037-62c2d03181eb` as an HTTP MCP server in your client (for example `claude mcp add --transport http hindsight <url>`), sign in, and ask: *"Run a pre-mortem on HIND-156."*
 
+**Agent skill:** [`skills/hindsight-premortem/SKILL.md`](skills/hindsight-premortem/SKILL.md) (public copy: https://bitbucket.org/pumulo-hindsight/hindsight-skill) is an open-source skill that teaches any agent when to run the pre-mortem and how to report it: numbers unchanged, sample sizes kept, quiet results respected. Add it to your agent's skills folder (for Claude Code, `~/.claude/skills/hindsight-premortem/SKILL.md`).
+
 ### What your site needs for Hindsight to say something
 Hindsight reads history; it does not invent it. On a site with no history, the panel shows *"Not enough similar history yet (0 of the 8 needed)"*, which is the correct answer there.
 

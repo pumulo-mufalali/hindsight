@@ -64,7 +64,9 @@
 - [ ] Demo story for the scorecard (M7): which assessed item gets an incident in the video, without spoiling HIND-156 as the "about to start" hero
 
 ### M6: Judge-proofing (Dec 17–18)
-- [ ] **Decide how judges see history** (HACKATHON.md "Implications" 1): on a fresh site the panel correctly shows INSUFFICIENT_HISTORY. Options: guest access to `pumulo-hindsight`, or a one-command loader of the demo data into the judge's own site. Needs the user's decision.
+- [ ] **Judge setup guide (option B, required by the Official Rules)**: tested, step-by-step instructions that load the demo history into a judge's own site (CSV import of `seed/jira-import.csv` + INC project + links), with the known importer pitfalls. Test it on a fresh site. Our site (option A) is optional extra access.
+- [x] `skills/hindsight-premortem/SKILL.md` (MIT): when to call `assess-risk`, and to report numbers exactly with sample sizes, respect quiet results and never blame people. Linked from README (2026-12-08)
+- [x] Skill published publicly (MIT) at https://bitbucket.org/pumulo-hindsight/hindsight-skill, link it in Devpost's MCP bonus write-up (2026-12-08). The user's Git Credential Manager is outdated (Bitbucket warns it is blocked after Nov 30, 2026); update Git for Windows if pushes start failing.
 - [ ] Fresh site: install from the distribution link, follow DEMO.md word for word
 - [x] Errors are readable; with no history the panel shows INSUFFICIENT_HISTORY, not a crash. `loadErrorText` (SPEC §8) is used by the panel, the MCP tool and the triggers. Verified via MCP: HIND-99999 → "Hindsight can't see HIND-99999: it doesn't exist, or the app has no permission to read it." (2026-12-08)
 - [x] Judge-access research recorded in HACKATHON.md (2026-12-08). Free plans have no guests and no public spaces; user limits and invite links are unverified.
@@ -90,5 +92,5 @@
 - Monte Carlo forecast for epics
 - MCP server exposure (see ADR-006)
 - `jira:issueContext` glance instead of, or in addition to, the issue panel
-- Marketplace bonus: "submitted for listing" with a review ticket counts. Needs a Marketplace partner profile, a privacy policy and a listing. Only if M6 finishes early.
+- Marketplace bonus: **skipped**, because the Official Rules allow at most one bonus prize per submission, and MCP is already ours to compete for. Revisit only to list the app after the hackathon.
 - Teamwork Graph bonus: read context through the TWG API (for example, people and decisions linked to similar past work)

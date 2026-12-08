@@ -34,6 +34,21 @@
 - **Innovation/Idea:** "How creative and novel is the concept and does the project differ from existing concepts?"
 - **Presentation:** "Does the video clearly demonstrate the project working end-to-end? Does the pitch communicate what problem is solved, who it's for, and why it matters? Is the overall presentation easy to follow?"
 
+## Official Rules: key clauses (pasted by the user 2026-12-08; the Official Rules prevail over the overview page)
+- **Prize stacking:** "The same Submission can win up to one Grand Prize and one Bonus Prize." Grand prizes: 1st/2nd/3rd, "3 (1 per Category)" each. Entering several bonus categories raises the chance of winning *one* bonus; it can't add a second.
+- **MCP bonus (exact):** "a Forge app that exposes tools via the Atlassian MCP server using the rovo:mcp module. These can also be combined with open-source skill.md files which users can add to their third party agents."
+- **Agents bonus (exact):** "a Forge app that uses the rovo:agent module, the rovo:agentConnector module, or apps with reusable rovo:skill rovo:action that other agents can invoke as tools." We ship `rovo:agent`, so we qualify, but we can't demo it.
+- **Functionality:** "must be capable of being successfully installed in a judge's test environment via an installation link, it must run consistently … and it must function as depicted in the video".
+- **Instructions:** "Include all necessary instructions to get the app working properly in a judges environment. Detailed instructions must be provided for all configuration steps that must be taken".
+- **Video:** under 5 minutes ("Judges are not required to watch beyond five minutes"), public on YouTube, "must not include third party trademarks, or copyrighted music or other material unless the Entrant has permission".
+- **Submission:** select the category *and* bonus prizes, with "any applicable write-up associated with the Bonus Prize selected".
+- **Dates:** submissions close Dec 22, 2026, 12:00 pm PT; judging Jan 5 (1:00 pm PT) – Feb 3, 2027; winners around Feb 15, 2027.
+
+**Decisions this implies (2026-12-08):**
+- Bonus categories to tick: **MCP** (primary, demoed) + **Agents** (we qualify by module). The Marketplace bonus is skipped, because it can't stack with MCP.
+- Add an open-source `skill.md` for the MCP tool (the rules name it).
+- Judge access: judges test in **their own** environment, so **option B (step-by-step demo-data import into the judge's site) is required**. Option A (our site) is at most an extra.
+
 ## Judge access: facts gathered 2026-12-08 (for the M6 decision)
 Verified on support.atlassian.com (jira-cloud-administration pages):
 - **Guest access is paid-only:** "Guest access is only available in Standard, Premium, and Enterprise plans." Guests are invited by **email**, need an Atlassian account, and are limited to one Jira space.
