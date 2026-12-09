@@ -77,11 +77,13 @@
 - [x] Deploy to the **production** environment: version 2.0.0, lint clean (2026-12-08)
 - [x] Privacy policy and terms drafted from what the app actually stores: `PRIVACY.md`, `TERMS.md` (2026-12-08). The GitHub repo is private, so the user publishes them in a public Bitbucket repo `pumulo-hindsight/hindsight-legal` with the support contact filled in.
 - [x] User: created the installation link (Distribution → "Sharing with anyone", Jira + Confluence, personal data = **Yes**, policies on Bitbucket `hindsight-legal`). It's in README (2026-12-08). Still to do: put it in Devpost (M7).
-- [ ] Switch the demo site from `development` to `production` right before recording (Dec 19), so the video has no DEV badge. After switching, an admin clicks "Enable tools" again for the production install (MCP). The MCP tool name changes from `assess-risk_development`.
+- [x] Demo site switched to `production` (Jira + Confluence), and the development installs removed (2026-12-09), so the video has no DEV badge. **From now on, deploy code changes with `forge deploy -e production`** (or reinstall development to iterate). An admin must click "Enable tools" again for the production Jira install (MCP).
 - [ ] **Before Jan 5, 2027:** dev site `pumulo-hindsight` has Standard trials whose next bill date is Jan 6, 2027. Switch Jira, JSM and Confluence to **Free** via admin → Billing → Manage Plan, then re-check that the demo still works. Judging runs Jan 5 – Feb 3.
 
 ### M7: Video and submission (Dec 19–21; Dec 22 is buffer only)
-- [ ] Record the video per DEMO.md (< 5 min)
+- [x] Video built (2026-12-09): `D:\Camp\hindsight-video\hindsight-demo.mp4`, 3:50, 1080p, −14.8 LUFS, burned-in captions + `captions.srt`. Slides, Kokoro voice, synthesised music (copyright-free), and live clips recorded on the production demo site by scripted desktop control (`rec/ctl.ps1`). The video kit gained an opt-in `zoomInPicture` setting. The demo site was reset afterwards (HIND-156 To Do, unassigned, no link, no plan).
+- [x] Video v3 (2026-12-09): 4:29, full-frame with navy caption boxes, cold open on the real ticket, all 3 tickets (risky / routine / new) each labelled and explained, narration synced sentence by sentence (no silence over 1.7 s), "blind spots" slide in plain language. Video kit gained the opt-in `fill`, `captionBox` and `absoluteStarts` settings.
+- [ ] User watches the video in full; fix anything that feels off, then upload to YouTube (Public) with `captions.srt`
 - [ ] Devpost: description, built-with, install link, test instructions, category "software teams", Rovo bonus
 - [ ] Submit by **Dec 21**
 

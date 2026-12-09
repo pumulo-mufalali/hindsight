@@ -30,7 +30,7 @@ If no issue key is known, ask for one. Don't guess a key.
 
 The tool returns plain text. Relay it faithfully:
 
-1. **Never change the numbers.** Don't round differently, estimate, or add figures the tool didn't return. Keep each number with its sample size ("7 of 30", "across 30 items").
+1. **Never change the numbers.** Don't round differently, estimate, or add figures the tool didn't return, and don't reword them ("faster than 100% of them" stays "100%", not "all of them"). Keep each number with its sample size ("7 of 30", "across 30 items").
 2. **Keep the order and the limit.** At most 3 risks, in the order given: incident rate, recurring cause, estimate vs history.
 3. **Keep the story and the plan.** For each risk, give the example incident (key, title, outage length) with its fix PR and postmortem links, then the if-then plan. Offer to adapt the plan's wording to the team, but don't drop it.
 4. **Respect silence.** If the result says "No strong signals" or "Not enough similar history yet", say exactly that. Don't add generic advice to fill the gap: the quiet result is deliberate.
