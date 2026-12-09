@@ -7,7 +7,7 @@ export const ISSUE_FIELDS = [
   'summary', 'description', 'issuetype', 'components', 'labels', 'created',
   'resolutiondate', 'timeoriginalestimate', 'issuelinks', 'project', 'status',
 ];
-export const INCIDENT_FIELDS = ['summary', 'priority', 'labels', 'created', 'resolutiondate'];
+export const INCIDENT_FIELDS = ['summary', 'description', 'priority', 'labels', 'created', 'resolutiondate'];
 
 /** Flattens Atlassian Document Format (or a plain string) to text. */
 export function adfToText(node) {
@@ -21,27 +21,62 @@ export function adfToText(node) {
 const SEVERITY_BY_PRIORITY = { Highest: 1, High: 2, Medium: 3, Low: 4, Lowest: 4 };
 export const prioritySeverity = (priority) => SEVERITY_BY_PRIORITY[priority?.name] ?? 3;
 
-/** Keys of linked issues that belong to the incident project. */
-export function linkedIncidentKeys(issue, incidentProject) {
+/** Linked issues that belong to the incident project, as { key, id }. */
+export function linkedIncidents(issue, incidentProject) {
   const prefix = `${incidentProject}-`;
   return (issue.fields.issuelinks ?? [])
-    .map((l) => (l.inwardIssue ?? l.outwardIssue)?.key)
-    .filter((k) => k && k.startsWith(prefix));
+    .map((l) => l.inwardIssue ?? l.outwardIssue)
+    .filter((i) => i?.key && i.key.startsWith(prefix))
+    .map((i) => ({ key: i.key, id: i.id }));
+}
+
+/** Keys of linked issues that belong to the incident project. */
+export function linkedIncidentKeys(issue, incidentProject) {
+  return linkedIncidents(issue, incidentProject).map((i) => i.key);
 }
 
 const minutesBetween = (a, b) => (a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 60000) : null);
 
+const URL_IN_TEXT = /https?:\/\/[^\s<>"')\]]+/g;
+// A URL that ends a sentence keeps its full stop in the match; drop trailing punctuation.
+const textUrls = (text) => (String(text ?? '').match(URL_IN_TEXT) ?? []).map((u) => u.replace(/[.,;:!?]+$/, ''));
+
+/** Every URL in a description: plain text, link marks and smart-link cards (ADF), or a plain string. */
+export function descriptionUrls(node) {
+  const urls = [];
+  const walk = (n) => {
+    if (n == null) return;
+    if (typeof n === 'string') { urls.push(...textUrls(n)); return; }
+    if (n.type === 'text') {
+      for (const mark of n.marks ?? []) if (mark.type === 'link' && mark.attrs?.href) urls.push(mark.attrs.href);
+      urls.push(...textUrls(n.text));
+    }
+    if (n.attrs?.url) urls.push(n.attrs.url); // inlineCard / blockCard / embedCard
+    (n.content ?? []).forEach(walk);
+  };
+  walk(node);
+  return [...new Set(urls)];
+}
+
+const isFixPr = (u) => u.includes('/pull-requests/') || u.includes('/pull/');
+const isPostmortem = (u) => u.includes('/wiki/') || /postmortem/i.test(u);
+
+/** URLs → fix PR and postmortem (SPEC §2, ADR-005, ADR-009). Earlier URLs win. */
+export function classifyUrls(urls) {
+  return {
+    fixPrUrl: urls.find(isFixPr) ?? null,
+    postmortemUrl: urls.find((u) => !isFixPr(u) && isPostmortem(u)) ?? null,
+  };
+}
+
 /** Remote links → fix PR and postmortem URLs (ADR-005). */
 export function classifyRemoteLinks(remoteLinks) {
-  const urls = (remoteLinks ?? []).map((r) => r.object?.url).filter(Boolean);
-  return {
-    fixPrUrl: urls.find((u) => u.includes('/pull-requests/')) ?? null,
-    postmortemUrl: urls.find((u) => u.includes('/wiki/')) ?? null,
-  };
+  return classifyUrls((remoteLinks ?? []).map((r) => r.object?.url).filter(Boolean));
 }
 
 export function mapIncident(issue, remoteLinks) {
   const f = issue.fields;
+  const remoteUrls = (remoteLinks ?? []).map((r) => r.object?.url).filter(Boolean);
   return {
     key: issue.key,
     summary: f.summary ?? '',
@@ -49,7 +84,7 @@ export function mapIncident(issue, remoteLinks) {
     startedAt: f.created,
     durationMinutes: minutesBetween(f.created, f.resolutiondate),
     causes: (f.labels ?? []).filter((l) => l.startsWith('cause:')).map((l) => l.slice('cause:'.length)),
-    ...classifyRemoteLinks(remoteLinks),
+    ...classifyUrls([...remoteUrls, ...descriptionUrls(f.description)]), // remote links first (ADR-009)
   };
 }
 

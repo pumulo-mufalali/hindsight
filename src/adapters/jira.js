@@ -2,7 +2,7 @@
 // Endpoints and payload shapes: see docs/ARCHITECTURE.md "Assumptions to verify".
 
 import api, { route } from '@forge/api';
-import { ISSUE_FIELDS, INCIDENT_FIELDS, mapIncident, mapWorkItem, linkedIncidentKeys } from './mapping.js';
+import { ISSUE_FIELDS, INCIDENT_FIELDS, mapIncident, mapWorkItem, linkedIncidents } from './mapping.js';
 import { findPostmortemUrl } from './confluence.js';
 
 export const settings = () => ({
@@ -46,10 +46,12 @@ async function remoteLinks(issueKey) {
   return jiraJson(res, `Remote links for ${issueKey}`);
 }
 
-async function loadIncidents(keys) {
-  if (keys.length === 0) return new Map();
-  const jql = `key in (${keys.map((k) => `"${k}"`).join(',')})`;
-  const issues = await searchJql(jql, INCIDENT_FIELDS, keys.length);
+// Search by issue id, not key: a key can be renamed, moved, or reused after a project is deleted and
+// re-created, and `key in (...)` then silently matches nothing (seen on the judge test site 2026-12-09).
+async function loadIncidents(ids) {
+  if (ids.length === 0) return new Map();
+  const jql = `id in (${ids.join(',')})`;
+  const issues = await searchJql(jql, INCIDENT_FIELDS, ids.length);
   const incidents = await Promise.all(
     issues.map(async (issue) => {
       const incident = mapIncident(issue, await remoteLinks(issue.key));
@@ -81,7 +83,10 @@ export async function loadIssueRef(issueId) {
 export async function loadHistory(projectKey) {
   const { incidentProject, historyMax, historyJql } = settings();
   const raw = await searchJql(historyJql(projectKey), ISSUE_FIELDS, historyMax);
-  const incidentKeys = [...new Set(raw.flatMap((i) => linkedIncidentKeys(i, incidentProject)))];
-  const incidents = await loadIncidents(incidentKeys);
+  const incidentIds = [...new Set(raw.flatMap((i) => linkedIncidents(i, incidentProject).map((l) => l.id)))];
+  const incidents = await loadIncidents(incidentIds);
+  if (incidents.size < incidentIds.length) {
+    console.warn(`hindsight: loaded ${incidents.size} of ${incidentIds.length} linked incidents for ${projectKey}`);
+  }
   return raw.map((i) => mapWorkItem(i, incidents, incidentProject));
 }
