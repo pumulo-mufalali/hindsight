@@ -6,7 +6,7 @@
 // Planted story (see docs/SPEC.md §9): payment/cache work fails far more often than the rest,
 // and the recurring cause is "cache-migration". Notifications work is safe and fast.
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -206,14 +206,67 @@ function toCsv(header, rows) {
 // incident workflow has no "Done"), and links reference "Issue Id" values in the same file.
 // Map field value boxes must stay unticked: the importer crashes on that page for multi-project files.
 const HIND = ['Hindsight', 'HIND', 'software'];
-const INC = ['Incidents', 'INC', 'service_desk'];
+const INC_JSM = ['Incidents', 'INC', 'service_desk'];
 const PRIORITY_BY_SEVERITY = ['Highest', 'High', 'Medium', 'Low'];
 
 export const IMPORT_HEADER = ['Issue Id', 'Project Name', 'Project Key', 'Project Type', 'Summary', 'Issue Type',
   'Description', 'Component', 'Label', 'Label', 'Label', 'Date Created', 'Date Resolved', 'Status', 'Resolution',
   'Original Estimate', 'Priority', 'Linked Issue'];
 
-export function importCsv(data) {
+// Judges' variant (docs/JUDGES.md): judges' sites may have no Jira Service Management, and judging runs
+// until 2027-02-03, past the 400-day history window for the oldest items. So INC becomes an ordinary Jira
+// project (issue type Bug, status Done), and every date moves later by `shiftDays`. Durations don't change,
+// so the assessment numbers don't either (test/seed.test.js).
+// Projects the importer *creates* get Jira's classic workflow (Open, In Progress, Resolved, Reopened,
+// Closed): there is no "Done" or "To Do" (verified on a fresh site 2026-12-09), so judges' data uses
+// Closed (status category Done) and Open.
+export const JUDGE_OPTIONS = Object.freeze({
+  shiftDays: 30, incidentsAsJira: true, doneStatus: 'Closed', openStatus: 'Open',
+});
+
+// Public links for judges' incidents (ADR-009): real merged PRs from load.js, and public Markdown
+// postmortems (scripts/seed/postmortems.js) in the public demo repo.
+export const DEMO_REPO = 'https://bitbucket.org/pumulo-hindsight/acme-pay';
+export const postmortemUrl = (incidentKey) => `${DEMO_REPO}/src/main/postmortems/${incidentKey}.md`;
+const STATE_FILE = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'seed', 'load-state.json');
+
+/** Seed incident key → merged fix PR URL, as recorded by load.js (Bitbucket numbers its own PRs). */
+export function fixPrUrls() {
+  return existsSync(STATE_FILE) ? JSON.parse(readFileSync(STATE_FILE, 'utf8')).prs ?? {} : {};
+}
+
+/** Incident description carrying its links, which Hindsight reads (ADR-009). */
+export function incidentLinksText(incidentKey, prs) {
+  return [prs[incidentKey] && `Fix PR: ${prs[incidentKey]}`, `Postmortem: ${postmortemUrl(incidentKey)}`]
+    .filter(Boolean).join(' | '); // one line: no line breaks inside a CSV cell
+}
+
+const shiftIso = (iso, days) => (iso ? new Date(Date.parse(iso) + days * 864e5).toISOString() : iso);
+
+/** Pure: the same dataset with every timestamp moved by `days`. */
+export function shiftDataset(data, days) {
+  if (!days) return data;
+  const s = (iso) => shiftIso(iso, days);
+  const item = (it) => ({
+    ...it, createdAt: s(it.createdAt), resolvedAt: s(it.resolvedAt),
+    incidents: (it.incidents ?? []).map((inc) => ({ ...inc, startedAt: s(inc.startedAt) })),
+  });
+  return {
+    ...data,
+    now: s(data.now),
+    history: data.history.map(item),
+    targets: Object.fromEntries(Object.entries(data.targets).map(([k, t]) => [k, item(t)])),
+    incidents: data.incidents.map((inc) => ({ ...inc, startedAt: s(inc.startedAt) })),
+  };
+}
+
+export function importCsv(rawData, {
+  shiftDays = 0, incidentsAsJira = false, doneStatus = 'Done', openStatus = 'To Do', incidentLinks = null,
+} = {}) {
+  const data = shiftDataset(rawData, shiftDays);
+  const INC = incidentsAsJira ? ['Incidents', 'INC', 'software'] : INC_JSM;
+  const incidentType = incidentsAsJira ? 'Bug' : '[System] Incident';
+  const incidentStatus = incidentsAsJira ? doneStatus : 'Closed'; // the JSM incident workflow ends in Closed
   const ids = new Map(); // seed key → CSV "Issue Id"
   data.history.forEach((item, i) => ids.set(item.key, String(i + 1)));
   Object.values(data.targets).forEach((t, i) => ids.set(t.key, String(1001 + i)));
@@ -224,16 +277,16 @@ export function importCsv(data) {
     return [
       ids.get(item.key), ...HIND, item.summary, item.type, item.description, item.components[0],
       item.labels[0], item.labels[1] ?? '', `hindsight-seed-${item.key}`,
-      jiraDate(item.createdAt), done ? jiraDate(item.resolvedAt) : '', done ? 'Done' : 'To Do', done ? 'Done' : '',
+      jiraDate(item.createdAt), done ? jiraDate(item.resolvedAt) : '', done ? doneStatus : openStatus, done ? 'Done' : '',
       item.estimateDays ? item.estimateDays * 8 * 3600 : '', 'Medium',
       item.incidents[0] ? ids.get(item.incidents[0].key) : '',
     ];
   };
   const incidentRow = (inc) => [
-    ids.get(inc.key), ...INC, inc.summary, '[System] Incident', '', '',
+    ids.get(inc.key), ...INC, inc.summary, incidentType, incidentLinks ? incidentLinksText(inc.key, incidentLinks) : '', '',
     `cause:${inc.causes[0]}`, `hindsight-seed-${inc.key}`, '',
     jiraDate(inc.startedAt), jiraDate(new Date(Date.parse(inc.startedAt) + inc.durationMinutes * 60000).toISOString()),
-    'Closed', 'Done', '', PRIORITY_BY_SEVERITY[inc.severity - 1], '',
+    incidentStatus, 'Done', '', PRIORITY_BY_SEVERITY[inc.severity - 1], '',
   ];
   return toCsv(IMPORT_HEADER, [
     ...data.history.map(workRow),
@@ -248,5 +301,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const data = generate(42);
   writeFileSync(join(out, 'dataset.json'), JSON.stringify(data, null, 2));
   writeFileSync(join(out, 'jira-import.csv'), importCsv(data));
+  writeFileSync(join(out, 'judge-import.csv'), importCsv(data, { ...JUDGE_OPTIONS, incidentLinks: fixPrUrls() }));
   console.log(`seed: ${data.history.length} history items, ${data.incidents.length} incidents → ${out}`);
 }

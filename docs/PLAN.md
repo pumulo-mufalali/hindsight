@@ -64,13 +64,15 @@
 - [ ] Demo story for the scorecard (M7): which assessed item gets an incident in the video, without spoiling HIND-156 as the "about to start" hero
 
 ### M6: Judge-proofing (Dec 17–18)
-- [ ] **Judge setup guide (option B, required by the Official Rules)**: tested, step-by-step instructions that load the demo history into a judge's own site (CSV import of `seed/jira-import.csv` + INC project + links), with the known importer pitfalls. Test it on a fresh site. Our site (option A) is optional extra access.
+- [x] **Judge setup guide** [docs/JUDGES.md](JUDGES.md), tested end to end on the fresh Free Jira-only site `hindsight-judge-test` (2026-12-09). Findings fixed along the way: a Jira-only install link; `seed/judge-import.csv` with INC as a plain Jira project, dates +30 days, Closed/Open statuses and links in the incident descriptions (ADR-009); public postmortems and CSV in `acme-pay`; incidents fetched by id (A17).
+- [ ] Nit: the acme-pay PR descriptions say "Fixes INC-7" (demo-site keys), but on a judge's fresh site that incident is INC-6. Reword them without keys (needs a Bitbucket token, so the user runs it). Low priority.
+- [x] Jira-only install link (`&product=jira`) in README and JUDGES.md; the old Jira + Confluence link is removed because it fails on Jira-only sites (2026-12-09)
 - [x] `skills/hindsight-premortem/SKILL.md` (MIT): when to call `assess-risk`, and to report numbers exactly with sample sizes, respect quiet results and never blame people. Linked from README (2026-12-08)
 - [x] Skill published publicly (MIT) at https://bitbucket.org/pumulo-hindsight/hindsight-skill, link it in Devpost's MCP bonus write-up (2026-12-08). The user's Git Credential Manager is outdated (Bitbucket warns it is blocked after Nov 30, 2026); update Git for Windows if pushes start failing.
 - [ ] Fresh site: install from the distribution link, follow DEMO.md word for word
 - [x] Errors are readable; with no history the panel shows INSUFFICIENT_HISTORY, not a crash. `loadErrorText` (SPEC §8) is used by the panel, the MCP tool and the triggers. Verified via MCP: HIND-99999 → "Hindsight can't see HIND-99999: it doesn't exist, or the app has no permission to read it." (2026-12-08)
 - [x] Judge-access research recorded in HACKATHON.md (2026-12-08). Free plans have no guests and no public spaces; user limits and invite links are unverified.
-- [ ] Redeploy **production** before the switch on Dec 19 (production is still 2.0.0, from before the error handling)
+- [ ] Redeploy **production** before the switch on Dec 19, if anything changed after 2026-12-09 (production 2.1.0 has the error handling and the description links)
 - [x] README install section: install link, panel, MCP setup, what a site needs for Hindsight to speak, demo data, privacy (2026-12-08). Add the judge-access instructions once that is decided.
 - [x] Deploy to the **production** environment: version 2.0.0, lint clean (2026-12-08)
 - [x] Privacy policy and terms drafted from what the app actually stores: `PRIVACY.md`, `TERMS.md` (2026-12-08). The GitHub repo is private, so the user publishes them in a public Bitbucket repo `pumulo-hindsight/hindsight-legal` with the support contact filled in.
