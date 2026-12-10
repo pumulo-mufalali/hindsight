@@ -49,7 +49,7 @@ export function referenceLine(ref) {
 /** "just now", "5 min ago". `now` is passed in: the core has no clock. */
 export function ago(at, now) {
   const minutes = Math.max(0, Math.round((Date.parse(now) - Date.parse(at)) / 60_000));
-  if (minutes < 1) return 'just now';
+  if (!Number.isFinite(minutes) || minutes < 1) return 'just now'; // a missing date must not print "NaN"
   if (minutes < 60) return `${minutes} min ago`;
   const hours = Math.round(minutes / 60);
   if (hours < 24) return `${hours} h ago`;

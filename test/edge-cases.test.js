@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { durationRisk } from '../src/core/risks.js';
-import { riskSentence, days } from '../src/core/format.js';
+import { riskSentence, ago, days } from '../src/core/format.js';
 import { PLANS } from '../src/core/config.js';
 import { estimateToDays, titleHasKey, mapIncident } from '../src/adapters/mapping.js';
 
@@ -34,6 +34,10 @@ test('durations read "1 day", not "1 days"', () => {
 test('the duration plan never says "by day 0"', () => {
   assert.match(PLANS.DURATION(0), /by day 1,/);
   assert.match(PLANS.DURATION(8), /by day 8,/);
+});
+
+test('"ago" never prints NaN for a missing date', () => {
+  assert.equal(ago(undefined, '2026-12-10T00:00:00Z'), 'just now');
 });
 
 test('estimates: zero is none, tiny ones count as 0.1 days', () => {
