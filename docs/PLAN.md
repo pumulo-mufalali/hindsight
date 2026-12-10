@@ -64,6 +64,7 @@
 - [ ] Demo story for the scorecard (M7): which assessed item gets an incident in the video, without spoiling HIND-156 as the "about to start" hero
 
 ### M6: Judge-proofing (Dec 17–18)
+- [x] Pre-submission edge-case review (2026-12-10): "1 day" wording; zero estimates ignored; negative durations from bad imports ignored; the plan never says "by day 0"; the Confluence fallback matches the incident key exactly (INC-1 ≠ INC-12); one unreadable incident's links or a site without Confluence no longer fails the assessment; "In progress" matched ignoring case; a bad HINDSIGHT_HISTORY_MAX falls back to 500. 8 tests in test/edge-cases.test.js (63 in total). **Needs `forge deploy -e production` to go live.**
 - [x] **Judge setup guide** [docs/JUDGES.md](JUDGES.md), tested end to end on the fresh Free Jira-only site `hindsight-judge-test` (2026-12-09). Findings fixed along the way: a Jira-only install link; `seed/judge-import.csv` with INC as a plain Jira project, dates +30 days, Closed/Open statuses and links in the incident descriptions (ADR-009); public postmortems and CSV in `acme-pay`; incidents fetched by id (A17).
 - [ ] Nit: the acme-pay PR descriptions say "Fixes INC-7" (demo-site keys), but on a judge's fresh site that incident is INC-6. Reword them without keys (needs a Bitbucket token, so the user runs it). Low priority.
 - [x] Jira-only install link (`&product=jira`) in README and JUDGES.md; the old Jira + Confluence link is removed because it fails on Jira-only sites (2026-12-09)
@@ -88,6 +89,8 @@
 - [ ] Submit by **Dec 21**
 
 ## Parking lot (not scheduled; needs user approval to start)
+
+- Workflows that never set a resolution date: their Done items have no `resolved` date, so the history query finds nothing and the panel stays "Not enough similar history". A fallback to the status-category change date would fix it, but needs a verified JQL field and a deploy test, so it is too risky before submission (found 2026-12-10).
 
 - Bitbucket diffstat → `files` similarity feature
 - Changelog-based cycle time (true start = first In Progress)
