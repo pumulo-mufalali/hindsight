@@ -6,7 +6,7 @@ This is the source of truth for behaviour. Code in `src/core/` implements §3–
 
 | Trigger | Action |
 |---|---|
-| Issue transitions into a status in `startStatuses` (default: `In Progress`) | Compute the assessment and cache it in KVS (`assessment:<issueKey>`). |
+| Issue transitions into a status in `startStatuses` (default: `In Progress`; matched ignoring case) | Compute the assessment and cache it in KVS (`assessment:<issueKey>`). |
 | Panel opened, cache missing or older than `cacheTtlMinutes` | Compute, cache, return. |
 | Panel "Refresh" button | Recompute, ignoring the cache. |
 | Rovo action `assess-risk` | Return the cached assessment if it is fresh, else compute. |

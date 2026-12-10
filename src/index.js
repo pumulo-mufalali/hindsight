@@ -38,8 +38,10 @@ export const handler = resolver.getDefinitions();
 
 // ---- Trigger: assess when work starts (SPEC §1) ----
 export async function onIssueUpdated(event) {
+  // Matched ignoring case: some workflows name it "In progress" (SPEC §1).
+  const starts = CONFIG.startStatuses.map((s) => s.toLowerCase());
   const started = (event.changelog?.items ?? []).some(
-    (item) => item.field === 'status' && CONFIG.startStatuses.includes(item.toString),
+    (item) => item.field === 'status' && typeof item.toString === 'string' && starts.includes(item.toString.toLowerCase()),
   );
   if (!started) return;
   try {
