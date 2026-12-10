@@ -45,7 +45,7 @@ Incident {
 
 **Incident links (ADR-005, ADR-009).** URLs come first from the incident's web (remote) links, then from URLs in its description: plain text, link marks, or smart-link cards. A **fix PR** is a URL containing `/pull-requests/` (Bitbucket) or `/pull/` (GitHub). A **postmortem** is a URL containing `/wiki/` (Confluence) or the word `postmortem` (any case). If neither source has one, the postmortem falls back to a Confluence title search for the incident key; a page counts only if its title contains the key as a whole word (`INC-1` doesn't match `INC-12`). An incident whose web links or Confluence search can't be read keeps whatever links it has; it never fails the assessment.
 
-**Data hygiene.** An outage duration or cycle time that comes out negative (resolved before created, which bad imports can produce) is treated as unknown and left out.
+**Data hygiene.** An outage duration or cycle time that comes out negative (resolved before created, which bad imports can produce) is treated as unknown and left out. An original estimate of zero counts as no estimate; a positive estimate shorter than 0.1 days counts as 0.1 days.
 
 ## 3. Reference class (similar past work)
 
@@ -93,7 +93,7 @@ Every risk has: `type`, `evidence` (counts, always including n), `story` (one in
 - Plan: from `PLAN_BY_CAUSE` in config.js if the theme is listed, otherwise `If we touch <theme>, then we read the postmortem of <story key> before merging.`
 
 ### 5.3 DURATION
-- Needs `target.estimateDays` (not null) and ≥ `minClassSize` class items that have a `resolvedAt`.
+- Needs `target.estimateDays` greater than 0 and ≥ `minClassSize` class items that have a `resolvedAt`.
 - `cycleDays = (resolvedAt − createdAt)` in days (see ADR-004).
 - `fasterThanPct` = % of class items whose cycleDays > estimate, rounded.
 - Shown when `fasterThanPct ≥ duration.minFasterThanPct` (80), meaning the estimate is more optimistic than at least 80% of similar work.

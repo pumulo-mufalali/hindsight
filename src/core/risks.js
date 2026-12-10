@@ -71,7 +71,7 @@ export function recurringFailureRisk(classItems, usedIncidentKeys, config = CONF
 
 // 5.3
 export function durationRisk(target, classItems, config = CONFIG) {
-  if (target.estimateDays == null) return null;
+  if (!(target.estimateDays > 0)) return null; // null, 0 or invalid: no estimate (SPEC §5.3)
   const cycles = classItems
     .filter((i) => i.resolvedAt)
     .map((i) => daysBetween(i.createdAt, i.resolvedAt))

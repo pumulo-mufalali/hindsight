@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { durationRisk } from '../src/core/risks.js';
-import { titleHasKey, mapIncident } from '../src/adapters/mapping.js';
+import { estimateToDays, titleHasKey, mapIncident } from '../src/adapters/mapping.js';
 
 const item = (key, over = {}) => ({
   key, summary: '', description: '', type: 'Story', components: [], labels: [], files: [],
@@ -11,10 +11,22 @@ const item = (key, over = {}) => ({
 });
 const fourDayClass = () => Array.from({ length: 10 }, (_, i) => item(`K${i}`));
 
+test('an estimate of zero, or a negative one, is no estimate', () => {
+  assert.equal(durationRisk(item('T', { estimateDays: 0 }), fourDayClass()), null);
+  assert.equal(durationRisk(item('T', { estimateDays: -2 }), fourDayClass()), null);
+});
+
 test('cycle times that come out negative are left out, not counted as fast work', () => {
   const bad = Array.from({ length: 5 }, (_, i) => item(`B${i}`, { createdAt: '2026-01-10T00:00:00Z' }));
   // 5 good items (4 days) + 5 resolved before created: too few valid cycles for the minimum class size
   assert.equal(durationRisk(item('T', { estimateDays: 1 }), [...fourDayClass().slice(0, 5), ...bad]), null);
+});
+
+test('estimates: zero is none, tiny ones count as 0.1 days', () => {
+  assert.equal(estimateToDays(0), null);
+  assert.equal(estimateToDays(null), null);
+  assert.equal(estimateToDays(600), 0.1); // 10 minutes
+  assert.equal(estimateToDays(3 * 8 * 3600), 3);
 });
 
 test('a postmortem title must contain the incident key as a whole word', () => {

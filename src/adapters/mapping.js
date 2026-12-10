@@ -41,6 +41,12 @@ const minutesBetween = (a, b) => {
   return Number.isFinite(m) && m >= 0 ? m : null;
 };
 
+/** Original estimate in seconds → days, to 0.1. Zero means no estimate; tiny estimates count as 0.1 (SPEC §2). */
+export function estimateToDays(seconds, hoursPerDay = CONFIG.duration.hoursPerDay) {
+  if (!(seconds > 0)) return null;
+  return Math.max(0.1, Math.round((seconds / 3600 / hoursPerDay) * 10) / 10);
+}
+
 /** True when a page title contains the incident key as a whole word: "INC-1" is not in "INC-12". */
 export function titleHasKey(title, key) {
   const escaped = String(key).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -112,7 +118,7 @@ export function mapWorkItem(issue, incidentsByKey, incidentProject, hoursPerDay 
     files: [],
     createdAt: f.created,
     resolvedAt: f.resolutiondate ?? null,
-    estimateDays: f.timeoriginalestimate ? Math.round((f.timeoriginalestimate / 3600 / hoursPerDay) * 10) / 10 : null,
+    estimateDays: estimateToDays(f.timeoriginalestimate, hoursPerDay),
     incidents: linkedIncidentKeys(issue, incidentProject).map((k) => incidentsByKey.get(k)).filter(Boolean),
   };
 }
