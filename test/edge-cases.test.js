@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { durationRisk } from '../src/core/risks.js';
 import { riskSentence, days } from '../src/core/format.js';
+import { PLANS } from '../src/core/config.js';
 import { estimateToDays, titleHasKey, mapIncident } from '../src/adapters/mapping.js';
 
 const item = (key, over = {}) => ({
@@ -28,6 +29,11 @@ test('durations read "1 day", not "1 days"', () => {
   assert.match(s, /took 1 day on median/);
   assert.match(s, /The estimate is 1 day,/);
   assert.equal(days(3), '3 days');
+});
+
+test('the duration plan never says "by day 0"', () => {
+  assert.match(PLANS.DURATION(0), /by day 1,/);
+  assert.match(PLANS.DURATION(8), /by day 8,/);
 });
 
 test('estimates: zero is none, tiny ones count as 0.1 days', () => {

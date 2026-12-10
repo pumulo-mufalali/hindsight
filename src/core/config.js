@@ -33,5 +33,5 @@ export const PLANS = Object.freeze({
   RECURRING_FAILURE_GENERIC: (theme, storyKey) =>
     `If we touch ${theme}, then we read the postmortem of ${storyKey} before merging.`,
   DURATION: (p50) =>
-    `If it isn't merged by day ${p50}, then we re-plan with the team instead of extending silently.`,
+    `If it isn't merged by day ${Math.max(1, p50)}, then we re-plan with the team instead of extending silently.`,
 });
