@@ -7,7 +7,7 @@ import { findPostmortemUrl } from './confluence.js';
 
 export const settings = () => ({
   incidentProject: process.env.HINDSIGHT_INCIDENT_PROJECT || 'INC',
-  historyMax: Number(process.env.HINDSIGHT_HISTORY_MAX || 500),
+  historyMax: Number(process.env.HINDSIGHT_HISTORY_MAX) > 0 ? Number(process.env.HINDSIGHT_HISTORY_MAX) : 500,
   historyJql: (projectKey) =>
     process.env.HINDSIGHT_HISTORY_JQL ||
     `project = "${projectKey}" AND statusCategory = Done AND resolved >= -400d ORDER BY resolved DESC`,
