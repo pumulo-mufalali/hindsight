@@ -98,6 +98,7 @@ Every risk has: `type`, `evidence` (counts, always including n), `story` (one in
 - `fasterThanPct` = % of class items whose cycleDays > estimate, rounded.
 - Shown when `fasterThanPct ≥ duration.minFasterThanPct` (80), meaning the estimate is more optimistic than at least 80% of similar work.
 - Evidence: median (p50) and p80 by nearest rank, rounded to whole days.
+- Wording: "1 day", "2 days" (singular when the number is 1).
 - Plan: `If it isn't merged by day <p50>, then we re-plan with the team instead of extending silently.`
 
 ## 6. Tunables (`src/core/config.js`)

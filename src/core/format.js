@@ -1,6 +1,7 @@
 // All user-facing wording. The panel and Rovo both use this, so they say the same thing (SPEC §8).
 
 const pct = (x) => `${Math.round(x * 100)}%`;
+export const days = (n) => `${n} day${n === 1 ? '' : 's'}`;
 
 export function formatDuration(minutes) {
   if (minutes == null) return null;
@@ -83,7 +84,7 @@ export function riskSentence(risk) {
     case 'RECURRING_FAILURE':
       return `"${e.theme}" was the cause in ${e.occurrences} incidents across these ${e.n} similar changes.`;
     case 'DURATION':
-      return `Similar work took ${e.p50} days on median (80% finished within ${e.p80}), across ${e.n} items. The estimate is ${e.estimateDays} days, faster than ${e.fasterThanPct}% of them.`;
+      return `Similar work took ${days(e.p50)} on median (80% finished within ${e.p80}), across ${e.n} items. The estimate is ${days(e.estimateDays)}, faster than ${e.fasterThanPct}% of them.`;
     default:
       throw new Error(`Unknown risk type ${risk.type}`);
   }

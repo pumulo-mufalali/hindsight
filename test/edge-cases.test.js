@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { durationRisk } from '../src/core/risks.js';
+import { riskSentence, days } from '../src/core/format.js';
 import { estimateToDays, titleHasKey, mapIncident } from '../src/adapters/mapping.js';
 
 const item = (key, over = {}) => ({
@@ -20,6 +21,13 @@ test('cycle times that come out negative are left out, not counted as fast work'
   const bad = Array.from({ length: 5 }, (_, i) => item(`B${i}`, { createdAt: '2026-01-10T00:00:00Z' }));
   // 5 good items (4 days) + 5 resolved before created: too few valid cycles for the minimum class size
   assert.equal(durationRisk(item('T', { estimateDays: 1 }), [...fourDayClass().slice(0, 5), ...bad]), null);
+});
+
+test('durations read "1 day", not "1 days"', () => {
+  const s = riskSentence({ type: 'DURATION', evidence: { p50: 1, p80: 2, n: 9, estimateDays: 1, fasterThanPct: 89 } });
+  assert.match(s, /took 1 day on median/);
+  assert.match(s, /The estimate is 1 day,/);
+  assert.equal(days(3), '3 days');
 });
 
 test('estimates: zero is none, tiny ones count as 0.1 days', () => {
