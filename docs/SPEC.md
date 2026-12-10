@@ -43,7 +43,7 @@ Incident {
 }
 ```
 
-**Incident links (ADR-005, ADR-009).** URLs come first from the incident's web (remote) links, then from URLs in its description: plain text, link marks, or smart-link cards. A **fix PR** is a URL containing `/pull-requests/` (Bitbucket) or `/pull/` (GitHub). A **postmortem** is a URL containing `/wiki/` (Confluence) or the word `postmortem` (any case). If neither source has one, the postmortem falls back to a Confluence title search for the incident key. An incident whose web links or Confluence search can't be read keeps whatever links it has; it never fails the assessment.
+**Incident links (ADR-005, ADR-009).** URLs come first from the incident's web (remote) links, then from URLs in its description: plain text, link marks, or smart-link cards. A **fix PR** is a URL containing `/pull-requests/` (Bitbucket) or `/pull/` (GitHub). A **postmortem** is a URL containing `/wiki/` (Confluence) or the word `postmortem` (any case). If neither source has one, the postmortem falls back to a Confluence title search for the incident key; a page counts only if its title contains the key as a whole word (`INC-1` doesn't match `INC-12`). An incident whose web links or Confluence search can't be read keeps whatever links it has; it never fails the assessment.
 
 ## 3. Reference class (similar past work)
 

@@ -37,6 +37,12 @@ export function linkedIncidentKeys(issue, incidentProject) {
 
 const minutesBetween = (a, b) => (a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 60000) : null);
 
+/** True when a page title contains the incident key as a whole word: "INC-1" is not in "INC-12". */
+export function titleHasKey(title, key) {
+  const escaped = String(key).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^A-Za-z0-9-])${escaped}(?![0-9A-Za-z])`, 'i').test(String(title ?? ''));
+}
+
 const URL_IN_TEXT = /https?:\/\/[^\s<>"')\]]+/g;
 // A URL that ends a sentence keeps its full stop in the match; drop trailing punctuation.
 const textUrls = (text) => (String(text ?? '').match(URL_IN_TEXT) ?? []).map((u) => u.replace(/[.,;:!?]+$/, ''));
