@@ -39,11 +39,17 @@ export async function searchJql(jql, fields, max) {
   return issues;
 }
 
+// One unreadable incident's web links must not fail the whole assessment (SPEC §2).
 async function remoteLinks(issueKey) {
-  const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}/remotelink`, {
-    headers: { Accept: 'application/json' },
-  });
-  return jiraJson(res, `Remote links for ${issueKey}`);
+  try {
+    const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}/remotelink`, {
+      headers: { Accept: 'application/json' },
+    });
+    return await jiraJson(res, `Remote links for ${issueKey}`);
+  } catch (e) {
+    console.warn(`hindsight: ${e.message}`);
+    return [];
+  }
 }
 
 // Search by issue id, not key: a key can be renamed, moved, or reused after a project is deleted and
