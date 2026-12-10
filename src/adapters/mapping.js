@@ -35,7 +35,11 @@ export function linkedIncidentKeys(issue, incidentProject) {
   return linkedIncidents(issue, incidentProject).map((i) => i.key);
 }
 
-const minutesBetween = (a, b) => (a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 60000) : null);
+// Negative or unparseable durations (resolved before created, from bad imports) are unknown (SPEC §2).
+const minutesBetween = (a, b) => {
+  const m = a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 60000) : NaN;
+  return Number.isFinite(m) && m >= 0 ? m : null;
+};
 
 /** True when a page title contains the incident key as a whole word: "INC-1" is not in "INC-12". */
 export function titleHasKey(title, key) {

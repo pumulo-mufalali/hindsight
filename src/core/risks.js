@@ -74,7 +74,8 @@ export function durationRisk(target, classItems, config = CONFIG) {
   if (target.estimateDays == null) return null;
   const cycles = classItems
     .filter((i) => i.resolvedAt)
-    .map((i) => daysBetween(i.createdAt, i.resolvedAt));
+    .map((i) => daysBetween(i.createdAt, i.resolvedAt))
+    .filter((d) => Number.isFinite(d) && d >= 0); // bad imports: resolved before created (SPEC §2)
   if (cycles.length < config.minClassSize) return null;
   const fasterThanPct = pctGreaterThan(cycles, target.estimateDays);
   if (fasterThanPct < config.duration.minFasterThanPct) return null;

@@ -2,7 +2,8 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { titleHasKey } from '../src/adapters/mapping.js';
+import { durationRisk } from '../src/core/risks.js';
+import { titleHasKey, mapIncident } from '../src/adapters/mapping.js';
 
 const item = (key, over = {}) => ({
   key, summary: '', description: '', type: 'Story', components: [], labels: [], files: [],
@@ -10,10 +11,21 @@ const item = (key, over = {}) => ({
 });
 const fourDayClass = () => Array.from({ length: 10 }, (_, i) => item(`K${i}`));
 
+test('cycle times that come out negative are left out, not counted as fast work', () => {
+  const bad = Array.from({ length: 5 }, (_, i) => item(`B${i}`, { createdAt: '2026-01-10T00:00:00Z' }));
+  // 5 good items (4 days) + 5 resolved before created: too few valid cycles for the minimum class size
+  assert.equal(durationRisk(item('T', { estimateDays: 1 }), [...fourDayClass().slice(0, 5), ...bad]), null);
+});
+
 test('a postmortem title must contain the incident key as a whole word', () => {
   assert.equal(titleHasKey('Postmortem: INC-12 payment sessions dropped', 'INC-12'), true);
   assert.equal(titleHasKey('INC-12: payment sessions dropped', 'INC-1'), false);
   assert.equal(titleHasKey('Postmortem (inc-7)', 'INC-7'), true);
   assert.equal(titleHasKey('XINC-7 notes', 'INC-7'), false);
   assert.equal(titleHasKey(undefined, 'INC-7'), false);
+});
+
+test('an incident resolved before it was created has an unknown outage, not a negative one', () => {
+  const incident = mapIncident({ key: 'INC-3', fields: { summary: 's', created: '2026-01-02T00:00:00Z', resolutiondate: '2026-01-01T00:00:00Z' } }, []);
+  assert.equal(incident.durationMinutes, null);
 });
